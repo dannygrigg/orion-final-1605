@@ -72,6 +72,21 @@ section{margin-top:30px}
 .item.done .q b{color:var(--soft)}
 .item textarea{margin-top:9px;margin-left:38px;width:calc(100% - 38px)}
 
+/* photos */
+.ph{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:9px 0 0 38px}
+.cam{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 13px;border:1px dashed var(--acc-edge);border-radius:10px;color:var(--acc);font-size:13.5px;font-weight:500;cursor:pointer;user-select:none}
+.cam svg{width:18px;height:18px}
+.cam input{display:none}
+.th{position:relative;width:44px;height:44px;border-radius:8px;overflow:hidden;border:1px solid var(--line);cursor:pointer;background:var(--panel)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th.pend{border:1.5px solid var(--warn)}
+.th.pend::after{content:"";position:absolute;inset:0;background:rgba(6,10,22,.35)}
+.lb{position:fixed;inset:0;z-index:30;background:rgba(6,10,22,.96);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:calc(100vh - 120px);border-radius:10px}
+.lb .cap{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:12px 0}
+.lb .row2{display:flex;gap:10px}
+
 /* figures */
 .figs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .fig label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:5px}
@@ -208,7 +223,8 @@ var FIGS = [
 ];
 
 /* ── state ───────────────────────────────────────────────────────────── */
-var API = location.pathname.replace(/\/?(index\.html)?$/, '') + '/api/state';
+var ROOT = location.pathname.replace(/\/?(index\.html)?$/, '') + '/api';
+var API = ROOT + '/state';
 var LS_KEY = 'orion-wss-visit-v1';
 var state = {v:{}, t:0};          // v = flat key→value, t = last local edit (ms)
 var serverAt = null, dirty = false, saving = false, timer = null;
@@ -218,6 +234,7 @@ function lsWrite(){ try{ localStorage.setItem(LS_KEY, JSON.stringify({v:state.v,
 
 /* ── render ──────────────────────────────────────────────────────────── */
 var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+var CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.3l1.6-2.2h7.2L17.2 7h2.3A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.8" r="3.6"/></svg>';
 var TICK = '<svg viewBox="0 0 16 16" fill="none" stroke="#060A16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
 
 document.getElementById('sections').innerHTML = SECTIONS.map(function(s){
@@ -226,7 +243,8 @@ document.getElementById('sections').innerHTML = SECTIONS.map(function(s){
     s.items.map(function(it){
       return '<div class="item" data-id="'+it[0]+'" data-sec="'+s.n+'"><div class="row"><span class="tick">'+TICK+'</span>'+
         '<span class="q"><b>'+esc(it[1])+':</b> '+esc(it[2])+'</span></div>'+
-        '<textarea rows="1" data-k="a.'+it[0]+'" placeholder="Answer / measurement"></textarea></div>';
+        '<textarea rows="1" data-k="a.'+it[0]+'" placeholder="Answer / measurement"></textarea>'+
+        '<div class="ph" data-ph="'+it[0]+'"><label class="cam">'+CAM+'Photo<input type="file" accept="image/*" multiple data-cam="'+it[0]+'"></label></div></div>';
     }).join('')+'</section>';
 }).join('');
 document.getElementById('kit').innerHTML = KIT.map(function(k,i){ return '<button class="chip" data-kit="k'+i+'">'+esc(k)+'</button>'; }).join('');
@@ -302,10 +320,140 @@ function pull(){
     .catch(function(){ setSync('off','Offline · saved on phone'); });
 }
 
-window.addEventListener('online', function(){ dirty ? push() : pull(); });
+window.addEventListener('online', function(){ dirty ? push() : pull(); flushPhotos(); });
+setInterval(flushPhotos, 30000);
 window.addEventListener('offline', function(){ setSync('off','Offline · saved on phone'); });
 document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible' && !dirty) pull(); else if (dirty) push(); });
 setInterval(function(){ if (dirty) push(); }, 20000);
+
+/* ── photos ──────────────────────────────────────────────────────────── */
+// Server photos come from /api/photos. New photos are compressed on the phone,
+// parked in IndexedDB (survives no-signal and page reloads) and uploaded by a
+// queue; the client key makes a retried upload land only once.
+var photos = [];      // [{pid,item,created_at}]
+var pending = [];     // [{key,item,blob,at}]
+var urls = {};        // key → object URL for pending thumbs
+var flushing = false;
+
+var idb = (function(){
+  var p;
+  function db(){ return p || (p = new Promise(function(res, rej){
+    var r = indexedDB.open('orion-wss-visit', 1);
+    r.onupgradeneeded = function(){ r.result.createObjectStore('pending', {keyPath:'key'}); };
+    r.onsuccess = function(){ res(r.result); }; r.onerror = function(){ rej(r.error); };
+  })); }
+  function tx(mode, fn){ return db().then(function(d){ return new Promise(function(res, rej){
+    var t = d.transaction('pending', mode), s = t.objectStore('pending'), out = fn(s);
+    t.oncomplete = function(){ res(out && out.result); }; t.onerror = function(){ rej(t.error); };
+  }); }); }
+  return {
+    all: function(){ return tx('readonly', function(s){ return s.getAll(); }); },
+    put: function(o){ return tx('readwrite', function(s){ s.put(o); }); },
+    del: function(k){ return tx('readwrite', function(s){ s.delete(k); }); }
+  };
+})();
+
+function compress(file){
+  return new Promise(function(res, rej){
+    var u = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){
+      var M = 1600, w = img.naturalWidth, h = img.naturalHeight, s = Math.min(1, M/Math.max(w, h));
+      var c = document.createElement('canvas'); c.width = Math.round(w*s); c.height = Math.round(h*s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u);
+      c.toBlob(function(b){ b ? res(b) : rej(new Error('encode')); }, 'image/jpeg', 0.72);
+    };
+    img.onerror = function(){ URL.revokeObjectURL(u); rej(new Error('decode')); };
+    img.src = u;
+  });
+}
+
+function photoCount(id){
+  return photos.filter(function(p){ return p.item === id; }).length + pending.filter(function(p){ return p.item === id; }).length;
+}
+
+function paintPhotos(){
+  document.querySelectorAll('[data-ph]').forEach(function(box){
+    var id = box.dataset.ph;
+    box.querySelectorAll('.th').forEach(function(t){ t.remove(); });
+    var html = photos.filter(function(p){ return p.item === id; }).map(function(p){
+      return '<div class="th" data-pid="'+p.pid+'"><img loading="lazy" alt="" src="'+ROOT+'/photo/'+p.pid+'"></div>';
+    }).concat(pending.filter(function(p){ return p.item === id; }).map(function(p){
+      if (!urls[p.key]) urls[p.key] = URL.createObjectURL(p.blob);
+      return '<div class="th pend" data-pkey="'+p.key+'" title="Waiting for signal"><img alt="" src="'+urls[p.key]+'"></div>';
+    })).join('');
+    box.insertAdjacentHTML('beforeend', html);
+  });
+}
+
+function loadPhotos(){
+  return fetch(ROOT+'/photos', {credentials:'same-origin'}).then(function(r){ if (!r.ok) throw r.status; return r.json(); })
+    .then(function(d){ photos = d.photos || []; paintPhotos(); }).catch(function(){});
+}
+
+function flushPhotos(){
+  if (flushing || !pending.length || !navigator.onLine) return Promise.resolve();
+  flushing = true;
+  var p = pending[0];
+  return fetch(ROOT+'/photo?item='+encodeURIComponent(p.item)+'&key='+encodeURIComponent(p.key),
+      {method:'POST', headers:{'Content-Type':'image/jpeg'}, body:p.blob, credentials:'same-origin'})
+    .then(function(r){ if (r.status === 401){ location.reload(); throw 0; } if (!r.ok) throw r.status; return r.json(); })
+    .then(function(d){
+      return idb.del(p.key).then(function(){
+        pending = pending.filter(function(x){ return x.key !== p.key; });
+        if (!photos.some(function(x){ return x.pid === d.pid; })) photos.push({pid:d.pid, item:p.item, created_at:d.created_at});
+        if (urls[p.key]){ URL.revokeObjectURL(urls[p.key]); delete urls[p.key]; }
+        paintPhotos(); flushing = false;
+        return flushPhotos();
+      });
+    })
+    .catch(function(){ flushing = false; setSync('off', pending.length+' photo'+(pending.length>1?'s':'')+' waiting'); });
+}
+
+document.addEventListener('change', function(e){
+  var id = e.target.getAttribute && e.target.getAttribute('data-cam');
+  if (!id || !e.target.files.length) return;
+  var files = Array.prototype.slice.call(e.target.files); e.target.value = '';
+  toast(files.length > 1 ? 'Adding '+files.length+' photos' : 'Adding photo');
+  files.reduce(function(chain, f){
+    return chain.then(function(){ return compress(f); }).then(function(blob){
+      var o = {key: Date.now().toString(36)+Math.random().toString(36).slice(2,8), item:id, blob:blob, at:Date.now()};
+      pending.push(o); paintPhotos();
+      return idb.put(o).catch(function(){});
+    }).catch(function(){ toast('Could not read that photo'); });
+  }, Promise.resolve()).then(flushPhotos);
+});
+
+/* lightbox */
+var lb = document.createElement('div'); lb.className = 'lb';
+lb.innerHTML = '<img alt=""><div class="cap"></div><div class="row2"><button class="btn" data-lb="close">Close</button><button class="btn ghost" data-lb="del">Remove photo</button></div>';
+document.body.appendChild(lb);
+var lbCur = null;
+document.addEventListener('click', function(e){
+  var t = e.target.closest('.th');
+  if (t){
+    lbCur = t.dataset.pid ? {pid:Number(t.dataset.pid)} : {key:t.dataset.pkey};
+    lb.querySelector('img').src = t.querySelector('img').src;
+    var item = t.closest('.item').querySelector('.q b').textContent.replace(/:$/, '');
+    lb.querySelector('.cap').textContent = item + (lbCur.key ? ' · waiting for signal' : '');
+    lb.classList.add('open'); return;
+  }
+  var a = e.target.getAttribute && e.target.getAttribute('data-lb');
+  if (a === 'close' || e.target === lb){ lb.classList.remove('open'); return; }
+  if (a === 'del' && lbCur){
+    if (!confirm('Remove this photo?')) return;
+    var cur = lbCur; lb.classList.remove('open');
+    if (cur.key){
+      idb.del(cur.key).catch(function(){});
+      pending = pending.filter(function(x){ return x.key !== cur.key; }); paintPhotos();
+    } else {
+      fetch(ROOT+'/photo/'+cur.pid, {method:'DELETE', credentials:'same-origin'}).then(function(r){
+        if (!r.ok) throw r.status;
+        photos = photos.filter(function(x){ return x.pid !== cur.pid; }); paintPhotos();
+      }).catch(function(){ toast('No signal — try again'); });
+    }
+  }
+});
 
 /* ── summary / print ─────────────────────────────────────────────────── */
 function summary(){
@@ -316,7 +464,8 @@ function summary(){
     L.push(s.n+' '+s.title.toUpperCase());
     s.items.forEach(function(it){
       var a = (v['a.'+it[0]]||'').trim();
-      L.push((v['c.'+it[0]]?'[x] ':'[ ] ')+it[1]+(a?': '+a:''));
+      var n = photoCount(it[0]);
+      L.push((v['c.'+it[0]]?'[x] ':'[ ] ')+it[1]+(a?': '+a:'')+(n?' ('+n+' photo'+(n>1?'s':'')+')':''));
     });
     L.push('');
   });
@@ -341,6 +490,9 @@ if (saved && saved.v){ state.v = saved.v; state.t = saved.t||0; dirty = !!saved.
 else { document.querySelectorAll('.meta [data-k]').forEach(function(el){ state.v[el.getAttribute('data-k')] = el.value; }); }
 paint();
 pull();
+idb.all().then(function(list){ pending = (list || []).sort(function(a, b){ return a.at - b.at; }); paintPhotos(); })
+  .catch(function(){})
+  .then(loadPhotos).then(flushPhotos);
 })();
 </script>
 </body>

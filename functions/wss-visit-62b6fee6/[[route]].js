@@ -6,6 +6,9 @@
 //   POST /login        → check PIN, set HttpOnly cookie (30 days)
 //   GET  /api/state    → { data, updated_at } for the checklist
 //   PUT  /api/state    → save { data } (whole checklist, last write wins)
+//   GET  /api/photos   → list photos (no image data)
+//   POST /api/photo?item=&key=  → upload one JPEG (raw body)
+//   GET  /api/photo/:id → the image;  DELETE → soft delete
 //   anything else      → the static page (only after the PIN check)
 //
 // Storage: reuses the D1 binding SNAG_DB (already bound on this project
@@ -21,6 +24,7 @@ const TOKEN_SALT = 'orion-wss-visit-v1';
 const BASE = '/wss-visit-62b6fee6';
 const DOC_ID = 'ORI-WSS-CHK-001';
 const MAX_BYTES = 200_000;
+const MAX_PHOTO = 1_400_000; // base64 grows ~33%, keeps rows under D1's 2 MB limit
 
 async function sha256hex(str) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
@@ -50,6 +54,19 @@ async function ensureSchema(db) {
       id TEXT NOT NULL,
       data TEXT NOT NULL,
       saved_at TEXT NOT NULL
+    )`),
+    // Photos: JPEG (compressed on the phone) stored as base64 text.
+    // Removing a photo only sets deleted_at — nothing is hard-deleted.
+    db.prepare(`CREATE TABLE IF NOT EXISTS site_checklist_photos (
+      pid INTEGER PRIMARY KEY AUTOINCREMENT,
+      doc TEXT NOT NULL,
+      item TEXT NOT NULL,
+      client_key TEXT,
+      mime TEXT NOT NULL,
+      bytes INTEGER NOT NULL,
+      b64 TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      deleted_at TEXT
     )`),
   ]);
   globalThis.__wssChkSchema = true;
@@ -143,6 +160,65 @@ export async function onRequest(context) {
       return json({ ok: true, updated_at: now });
     }
     return json({ error: 'Method not allowed' }, 405);
+  }
+
+  // ── photos ──
+  if (path === `${BASE}/api/photos` || path.startsWith(`${BASE}/api/photo`)) {
+    if (!authed) return json({ error: 'Not signed in' }, 401);
+    const db = env.SNAG_DB;
+    if (!db) return json({ error: 'No database bound', offline: true }, 503);
+    await ensureSchema(db);
+
+    // list
+    if (method === 'GET' && path === `${BASE}/api/photos`) {
+      const { results } = await db.prepare(
+        'SELECT pid, item, client_key, bytes, created_at FROM site_checklist_photos WHERE doc = ? AND deleted_at IS NULL ORDER BY pid'
+      ).bind(DOC_ID).all();
+      return json({ photos: results });
+    }
+
+    // upload: raw JPEG body, item in ?item=, client_key makes retries idempotent
+    if (method === 'POST' && path === `${BASE}/api/photo`) {
+      const item = (url.searchParams.get('item') || '').slice(0, 40);
+      const key = (url.searchParams.get('key') || '').slice(0, 64) || null;
+      if (!/^[\w.-]+$/.test(item)) return json({ error: 'Bad item' }, 400);
+      const mime = (request.headers.get('Content-Type') || '').split(';')[0];
+      if (!/^image\/(jpeg|png|webp)$/.test(mime)) return json({ error: 'Images only' }, 415);
+      if (key) {
+        const dup = await db.prepare('SELECT pid, created_at FROM site_checklist_photos WHERE doc = ? AND client_key = ?').bind(DOC_ID, key).first();
+        if (dup) return json({ ok: true, pid: dup.pid, item, created_at: dup.created_at, duplicate: true });
+      }
+      const buf = new Uint8Array(await request.arrayBuffer());
+      if (!buf.length) return json({ error: 'Empty' }, 400);
+      if (buf.length > MAX_PHOTO) return json({ error: 'Photo too large' }, 413);
+      let bin = '';
+      for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+      const now = new Date().toISOString();
+      const res = await db.prepare(
+        'INSERT INTO site_checklist_photos (doc, item, client_key, mime, bytes, b64, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+      ).bind(DOC_ID, item, key, mime, buf.length, btoa(bin), now).run();
+      return json({ ok: true, pid: res.meta.last_row_id, item, created_at: now });
+    }
+
+    const m = path.match(new RegExp(`^${BASE}/api/photo/(\\d+)$`));
+    if (m) {
+      const pid = Number(m[1]);
+      if (method === 'GET') {
+        const row = await db.prepare('SELECT mime, b64 FROM site_checklist_photos WHERE pid = ? AND doc = ? AND deleted_at IS NULL').bind(pid, DOC_ID).first();
+        if (!row) return json({ error: 'Not found' }, 404);
+        const raw = atob(row.b64);
+        const out = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+        return new Response(out, {
+          headers: { 'Content-Type': row.mime, 'Cache-Control': 'private, max-age=604800, immutable', 'X-Robots-Tag': 'noindex, nofollow' },
+        });
+      }
+      if (method === 'DELETE') {
+        await db.prepare('UPDATE site_checklist_photos SET deleted_at = ? WHERE pid = ? AND doc = ?').bind(new Date().toISOString(), pid, DOC_ID).run();
+        return json({ ok: true });
+      }
+    }
+    return json({ error: 'Not found' }, 404);
   }
 
   if (!authed) {
