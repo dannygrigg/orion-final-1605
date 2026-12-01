@@ -56,3 +56,8 @@
 # APC Cannock phase 2 360° videos — unlisted customer link, keep out of every index.
 /apc-360-147bba09/*
   X-Robots-Tag: noindex, nofollow
+
+# WS Solutions site-visit checklist — private site tool, keep out of every index.
+/wss-visit-62b6fee6/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

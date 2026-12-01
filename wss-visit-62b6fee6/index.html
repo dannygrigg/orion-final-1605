@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#060A16">
+<title>Site Visit Checklist · Orion</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#060A16;--navy:#0B1428;--panel:#101C36;--line:rgba(150,180,230,.18);
+  --white:#F4F7FC;--text:#C9D3E6;--soft:#8592AD;
+  --acc:#3AA0FF;--acc-wash:rgba(58,160,255,.10);--acc-edge:rgba(58,160,255,.5);--ok:#7CF3D0;--warn:#FFB86B;
+  --display:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.45;
+  background-image:linear-gradient(rgba(150,180,230,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(150,180,230,.05) 1px,transparent 1px);
+  background-size:46px 46px;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:rgba(6,10,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
+.top img{height:20px}
+.prog{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.bar{flex:1;height:4px;border-radius:4px;background:var(--panel);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.count{font-family:var(--mono);font-size:12px;color:var(--white);white-space:nowrap}
+.sync{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--soft)}
+.sync::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--soft)}
+.sync.ok::before{background:var(--ok)} .sync.busy::before{background:var(--acc)} .sync.off::before{background:var(--warn)}
+
+/* hero */
+.hero{padding:34px 0 22px}
+.docno{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.docno b{color:var(--acc);font-weight:600}
+h1{font-family:var(--display);font-weight:600;color:var(--white);font-size:clamp(28px,6vw,40px);letter-spacing:-.02em;line-height:1.05;margin:12px 0 10px}
+h1 span{color:var(--acc)}
+.lead{color:var(--text);max-width:620px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px}
+.meta label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:5px}
+.why{margin-top:22px;border-left:3px solid var(--acc);background:var(--acc-wash);padding:12px 14px;border-radius:0 10px 10px 0;font-size:14px}
+.why b{color:var(--white);font-family:var(--display)}
+
+/* inputs */
+input[type=text],textarea{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--white);font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;-webkit-appearance:none}
+textarea{resize:none;min-height:42px;overflow:hidden;line-height:1.4}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--acc-edge);box-shadow:0 0 0 3px var(--acc-wash)}
+::placeholder{color:#55617C}
+
+/* sections */
+section{margin-top:30px}
+.sh{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:4px}
+.sh .n{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--acc);letter-spacing:.1em}
+.sh h2{font-family:var(--display);font-weight:600;color:var(--white);font-size:19px;letter-spacing:-.01em}
+.sh .tag{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:20px;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.sh .tag.crit{border-color:var(--acc-edge);color:var(--acc);background:var(--acc-wash)}
+.sh .sc{font-family:var(--mono);font-size:11px;color:var(--soft);white-space:nowrap}
+
+.item{padding:12px 0;border-bottom:1px solid var(--line)}
+.item .row{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.tick{flex:none;width:26px;height:26px;border-radius:7px;border:1.5px solid var(--acc-edge);display:grid;place-items:center;margin-top:1px;transition:.15s;background:transparent}
+.tick svg{width:15px;height:15px;opacity:0;transition:.15s}
+.item.done .tick{background:var(--acc);border-color:var(--acc)}
+.item.done .tick svg{opacity:1}
+.item .q{color:var(--text)}
+.item .q b{color:var(--white);font-weight:600}
+.item.done .q{color:var(--soft)}
+.item.done .q b{color:var(--soft)}
+.item textarea{margin-top:9px;margin-left:38px;width:calc(100% - 38px)}
+
+/* figures */
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fig label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);border-radius:20px;padding:7px 13px;font-size:14px;cursor:pointer;user-select:none;color:var(--text);background:transparent;font-family:inherit}
+.chip.on{background:var(--acc-wash);border-color:var(--acc-edge);color:var(--white)}
+.chip.on::before{content:"✓ ";color:var(--acc)}
+#notes{min-height:140px;margin-top:12px}
+
+/* actions */
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 18px}
+.btn{font-family:var(--body);font-weight:600;font-size:14px;padding:12px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--white);cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--soft)}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:18px 0 40px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer b{color:var(--white);font-weight:500}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--white);color:var(--ink);font-weight:600;font-size:14px;padding:10px 16px;border-radius:10px;transition:.25s;z-index:20}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@media (max-width:520px){.figs{grid-template-columns:1fr}.top img{height:17px}.sync span{display:none}}
+
+/* print: light, ink-friendly */
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;color:#1A2338;font-size:10pt}
+  .top,.actions,.toast{display:none}
+  h1,.sh h2,.item .q b,.why b{color:#060A16}
+  .why{background:#EEF4FC}
+  input[type=text],textarea{background:#fff;border:1px solid #D5DCE8;color:#1A2338}
+  .item,.sh{border-color:#D5DCE8}
+  .item.done .q,.item.done .q b{color:#1A2338}
+  section{break-inside:avoid-page}
+  footer{color:#667}
+}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <img src="/images/orion-logo-white.png" alt="Orion">
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><span class="count" id="pcount">0 / 0</span></div>
+  <div class="sync" id="sync"><span>Loading</span></div>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="docno"><b>ORI-WSS-CHK-001</b> · Rev A · Internal · Site use</div>
+    <h1>Site visit checklist <span>/</span> PerfectDraft fulfilment</h1>
+    <p class="lead">The data and site facts needed to turn the LAY-003 Rev B concept into a design that is sized, fits the building and can be integrated. Answers save as you type and sync when there's signal.</p>
+    <div class="meta">
+      <div><label>Customer</label><input type="text" data-k="meta.customer" value="WS Solutions · Ashby"></div>
+      <div><label>Site contact</label><input type="text" data-k="meta.contact" value="Craig Bamford"></div>
+      <div><label>Visit date</label><input type="text" data-k="meta.date" value="02 Dec 2026"></div>
+      <div><label>Orion</label><input type="text" data-k="meta.orion" value="Danny Grigg"></div>
+    </div>
+    <div class="why"><b>Priority order.</b> Sections 1 and 3 decide whether the design is right: the order profile sets the station count and buffer length, and the column grid sets the fit. Everything else can be confirmed by email after the visit.</div>
+  </div>
+
+  <div id="sections"></div>
+
+  <section>
+    <div class="sh"><span class="n">06</span><h2>Bring</h2></div>
+    <div class="chips" id="kit"></div>
+  </section>
+
+  <section>
+    <div class="sh"><span class="n">07</span><h2>Key figures captured</h2></div>
+    <div class="figs" id="figs"></div>
+  </section>
+
+  <section>
+    <div class="sh"><span class="n">08</span><h2>Notes &amp; actions</h2></div>
+    <textarea id="notes" data-k="notes" placeholder="Anything else seen or agreed. Actions, who owns them, by when."></textarea>
+  </section>
+
+  <div class="actions">
+    <button class="btn pri" id="copy">Copy summary</button>
+    <button class="btn" id="print">Print / save PDF</button>
+    <button class="btn ghost" id="sync-now">Sync now</button>
+  </div>
+
+  <footer><span><b>Orion</b> · British technology house</span><span>ORI-WSS-CHK-001 Rev A</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ── content ─────────────────────────────────────────────────────────── */
+var SECTIONS = [
+ {n:'01', title:'Order profile: sizing data', tag:'Critical', crit:true, items:[
+  ['pd','PD_Combined.xlsx','leave with a copy (USB or email). It is still only on SharePoint.'],
+  ['upo','Units per order','1.8 assumed. Count 20–30 live orders on the floor or in the WMS.'],
+  ['cpm','Cartons per month','confirm actual (~83k against our 100k basis) and next year’s budget volume.'],
+  ['peak','Peak profile','peak week, day and hour. Christmas or Father’s Day, and how long it lasts.'],
+  ['mix','Order mix','kegs only / keg + machine / merch only / mixed. Share of orders with a machine (machines bypass PTL).'],
+  ['ctn','Carton sizes','how many SKUs come off the Comarme erectors. L×W×H of each and keg quantity per box size.'],
+  ['cut','Carrier cut-offs','collection times. These set buffer size and shift pattern.']]},
+ {n:'02', title:'Current operation: watch it, don’t just ask', tag:'Observe', items:[
+  ['time','Time one full order','from print to carton on pallet. Repeat 3×.'],
+  ['head','Headcount by task','pick / pack / insert / seal / label / palletise. Count during a live shift.'],
+  ['flat','Flats & leaflets','how many per order, added by hand or put in the box first.'],
+  ['rew','Rework','where shorts and mis-picks go now, and who deals with them.'],
+  ['lab','Labelling','WMS to printer, or carrier software. Which carriers.'],
+  ['rep','Replenishment','how kegs reach pick faces, how often, and from where. This sizes the flow-rack lanes.'],
+  ['shift','Shifts','pattern, hours and days per week.']]},
+ {n:'03', title:'Building survey: laser and photos', tag:'Critical', crit:true, items:[
+  ['grid','Column grid','3+ centre-to-centre measurements on each axis to check the LAY-002 scale. Note the column section size.'],
+  ['ht','Clear height','to the haunch and to the sprinkler heads. Note lights and heaters that hang lower.'],
+  ['floor','Floor','joints, slab condition, falls and drains, existing fixings, covers and trenches.'],
+  ['dock','Docks','number, positions, door widths, which ones are used for despatch.'],
+  ['fire','Fire','escape routes, fire doors, extinguisher points. Sprinklers near the robot cell area.'],
+  ['svc','Services','distribution boards and spare capacity, 400V 3-ph, compressed air (pressure and location), network and Wi-Fi APs.'],
+  ['fix','Fixed items','offices, battery charge area, racking that stays, MHE routes, pedestrian walkways.'],
+  ['erec','Erectors','discharge side and height (650 mm per manual), space around them, whether they can be moved or turned.']]},
+ {n:'04', title:'Interfaces & controls', tag:'Confirm', items:[
+  ['wms','WMS','name, version, who supports it. Can it send order and carton data to us (API / file drop / none)?'],
+  ['wl','Weigh & label sequence','is the label printed before or after weighing? Do they need weight checked against the order?'],
+  ['pal','Pallet build','pallet type, max height and weight, mixed or single-carrier, wrap needed. This drives the robot cell.'],
+  ['it','IT sign-off','who on the customer side approves integration.']]},
+ {n:'05', title:'Commercial & people', tag:'Confirm', items:[
+  ['dec','Decision chain','who decides, who signs, contracting entity (WS Solutions or Williams Tobart).'],
+  ['route','Route preference','pay-per-parcel / lease / capital.'],
+  ['prog','Programme','target go-live and blackout periods (Christmas peak, Father’s Day).'],
+  ['exp','Expeditors','site-visit dates (still open).'],
+  ['hs','Site rules','H&S induction or RAMS needed for a survey or install.']]}
+];
+var KIT = ['Laser measure','LAY-003 Rev B printed A3','Hi-vis','Safety boots','USB stick','Phone: 1 photo per column bay'];
+var FIGS = [
+ ['f_upo','Units / order'],['f_cpd','Cartons / day (avg · peak)'],['f_ph','Peak hour (cartons)'],
+ ['f_ctn','Carton sizes (count)'],['f_head','Labour headcount / shift'],['f_tpo','Time per order (s)'],
+ ['f_grid','Column grid (m × m)'],['f_ht','Clear height (m)'],['f_cut','Last carrier cut-off']
+];
+
+/* ── state ───────────────────────────────────────────────────────────── */
+var API = location.pathname.replace(/\/?(index\.html)?$/, '') + '/api/state';
+var LS_KEY = 'orion-wss-visit-v1';
+var state = {v:{}, t:0};          // v = flat key→value, t = last local edit (ms)
+var serverAt = null, dirty = false, saving = false, timer = null;
+
+function lsRead(){ try{ return JSON.parse(localStorage.getItem(LS_KEY)) || null; }catch(e){ return null; } }
+function lsWrite(){ try{ localStorage.setItem(LS_KEY, JSON.stringify({v:state.v, t:state.t, dirty:dirty, serverAt:serverAt})); }catch(e){} }
+
+/* ── render ──────────────────────────────────────────────────────────── */
+var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+var TICK = '<svg viewBox="0 0 16 16" fill="none" stroke="#060A16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+
+document.getElementById('sections').innerHTML = SECTIONS.map(function(s){
+  return '<section><div class="sh"><span class="n">'+s.n+'</span><h2>'+esc(s.title)+'</h2>'+
+    '<span class="sc" data-sc="'+s.n+'"></span><span class="tag'+(s.crit?' crit':'')+'">'+s.tag+'</span></div>'+
+    s.items.map(function(it){
+      return '<div class="item" data-id="'+it[0]+'" data-sec="'+s.n+'"><div class="row"><span class="tick">'+TICK+'</span>'+
+        '<span class="q"><b>'+esc(it[1])+':</b> '+esc(it[2])+'</span></div>'+
+        '<textarea rows="1" data-k="a.'+it[0]+'" placeholder="Answer / measurement"></textarea></div>';
+    }).join('')+'</section>';
+}).join('');
+document.getElementById('kit').innerHTML = KIT.map(function(k,i){ return '<button class="chip" data-kit="k'+i+'">'+esc(k)+'</button>'; }).join('');
+document.getElementById('figs').innerHTML = FIGS.map(function(f){
+  return '<div class="fig"><label>'+esc(f[1])+'</label><input type="text" data-k="'+f[0]+'"></div>';
+}).join('');
+
+function grow(t){ t.style.height='auto'; t.style.height=(t.scrollHeight+2)+'px'; }
+
+function paint(){
+  document.querySelectorAll('[data-k]').forEach(function(el){
+    var k = el.getAttribute('data-k');
+    if (k in state.v && el.value !== state.v[k] && document.activeElement !== el) el.value = state.v[k];
+    if (el.tagName === 'TEXTAREA') grow(el);
+  });
+  document.querySelectorAll('.item').forEach(function(el){ el.classList.toggle('done', !!state.v['c.'+el.dataset.id]); });
+  document.querySelectorAll('[data-kit]').forEach(function(el){ el.classList.toggle('on', !!state.v['kit.'+el.dataset.kit]); });
+  progress();
+}
+
+function progress(){
+  var items = document.querySelectorAll('.item'), done = document.querySelectorAll('.item.done').length;
+  document.getElementById('pbar').style.width = (items.length ? done/items.length*100 : 0)+'%';
+  document.getElementById('pcount').textContent = done+' / '+items.length;
+  SECTIONS.forEach(function(s){
+    var all = document.querySelectorAll('.item[data-sec="'+s.n+'"]').length,
+        d = document.querySelectorAll('.item.done[data-sec="'+s.n+'"]').length;
+    document.querySelector('[data-sc="'+s.n+'"]').textContent = d+'/'+all;
+  });
+}
+
+/* ── edits ───────────────────────────────────────────────────────────── */
+function set(k, val){ state.v[k] = val; state.t = Date.now(); dirty = true; lsWrite(); setSync('busy','Saving'); queue(); }
+
+document.addEventListener('input', function(e){
+  var k = e.target.getAttribute && e.target.getAttribute('data-k');
+  if (!k) return;
+  if (e.target.tagName === 'TEXTAREA') grow(e.target);
+  set(k, e.target.value);
+});
+document.addEventListener('click', function(e){
+  var row = e.target.closest('.item .row');
+  if (row){ var id = row.parentNode.dataset.id; set('c.'+id, !state.v['c.'+id]); paint(); return; }
+  var chip = e.target.closest('[data-kit]');
+  if (chip){ var kk = 'kit.'+chip.dataset.kit; set(kk, !state.v[kk]); paint(); }
+});
+
+/* ── sync ────────────────────────────────────────────────────────────── */
+function setSync(cls, txt){ var s = document.getElementById('sync'); s.className = 'sync '+cls; s.innerHTML = '<span>'+txt+'</span>'; }
+function queue(){ clearTimeout(timer); timer = setTimeout(push, 900); }
+
+function push(){
+  if (!dirty || saving) return;
+  if (!navigator.onLine){ setSync('off','Offline · saved on phone'); return; }
+  saving = true;
+  var body = JSON.stringify({data:{v:state.v, t:state.t}});
+  fetch(API, {method:'PUT', headers:{'Content-Type':'application/json'}, body:body, credentials:'same-origin'})
+    .then(function(r){ if (r.status === 401){ location.reload(); throw 0; } if (!r.ok) throw r.status; return r.json(); })
+    .then(function(d){ serverAt = d.updated_at; if (body === JSON.stringify({data:{v:state.v, t:state.t}})) dirty = false; lsWrite(); setSync('ok','Synced'); })
+    .catch(function(){ setSync('off','Not synced · saved on phone'); })
+    .then(function(){ saving = false; if (dirty) queue(); });
+}
+
+function pull(){
+  return fetch(API, {credentials:'same-origin'}).then(function(r){ if (!r.ok) throw r.status; return r.json(); })
+    .then(function(d){
+      var remote = d.data;
+      // newest edit wins: take the server copy only if it was edited after this device's last edit
+      if (remote && remote.v && (!dirty || (remote.t||0) > state.t)){ state.v = remote.v; state.t = remote.t||0; dirty = false; }
+      serverAt = d.updated_at; lsWrite(); paint();
+      if (dirty) push(); else setSync('ok','Synced');
+    })
+    .catch(function(){ setSync('off','Offline · saved on phone'); });
+}
+
+window.addEventListener('online', function(){ dirty ? push() : pull(); });
+window.addEventListener('offline', function(){ setSync('off','Offline · saved on phone'); });
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible' && !dirty) pull(); else if (dirty) push(); });
+setInterval(function(){ if (dirty) push(); }, 20000);
+
+/* ── summary / print ─────────────────────────────────────────────────── */
+function summary(){
+  var L = [], v = state.v;
+  L.push('ORI-WSS-CHK-001 · PerfectDraft site visit · '+(v['meta.date']||'02 Dec 2026'));
+  L.push('');
+  SECTIONS.forEach(function(s){
+    L.push(s.n+' '+s.title.toUpperCase());
+    s.items.forEach(function(it){
+      var a = (v['a.'+it[0]]||'').trim();
+      L.push((v['c.'+it[0]]?'[x] ':'[ ] ')+it[1]+(a?': '+a:''));
+    });
+    L.push('');
+  });
+  L.push('KEY FIGURES');
+  FIGS.forEach(function(f){ L.push(f[1]+': '+((v[f[0]]||'').trim()||'-')); });
+  if ((v.notes||'').trim()){ L.push(''); L.push('NOTES'); L.push(v.notes.trim()); }
+  return L.join('\n');
+}
+function toast(t){ var el = document.getElementById('toast'); el.textContent = t; el.classList.add('show'); setTimeout(function(){ el.classList.remove('show'); }, 1800); }
+document.getElementById('copy').addEventListener('click', function(){
+  var txt = summary();
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function(){ toast('Summary copied'); }, function(){
+    var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Summary copied');
+  });
+});
+document.getElementById('print').addEventListener('click', function(){ window.print(); });
+document.getElementById('sync-now').addEventListener('click', function(){ dirty ? push() : pull(); });
+
+/* ── boot ────────────────────────────────────────────────────────────── */
+var saved = lsRead();
+if (saved && saved.v){ state.v = saved.v; state.t = saved.t||0; dirty = !!saved.dirty; serverAt = saved.serverAt||null; }
+else { document.querySelectorAll('.meta [data-k]').forEach(function(el){ state.v[el.getAttribute('data-k')] = el.value; }); }
+paint();
+pull();
+})();
+</script>
+</body>
+</html>
