@@ -168,54 +168,13 @@ footer b{color:var(--white);font-weight:500}
   <div id="sections"></div>
 
   <section id="setout">
-    <div class="sh"><span class="n">06</span><h2>Set-out from the erectors</h2><span class="tag">LAY-003 Rev B</span></div>
-    <p class="so-intro"><b>Datum 0 = Erector 1 discharge</b>: west face of the machine body, on the line the boxes come out on. North = top of the drawing. Distances in metres from the datum. Design figures come from the Rev B system DXF; type what you actually measure in the box under each one.</p>
-    <div class="plan">
-      <svg viewBox="0 0 680 440" role="img" aria-label="Plan of the system with lettered set-out points from the erector datum">
-        <defs><marker id="dm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#8592AD" stroke-width="1.5"/></marker></defs>
-        <g fill="#101C36" stroke="rgba(150,180,230,.45)" stroke-width="1">
-          <rect x="60" y="84" width="36" height="135" rx="2"/><rect x="152" y="84" width="36" height="135" rx="2"/>
-          <rect x="151" y="275" width="36" height="33" rx="2"/><rect x="508" y="101" width="24" height="29" rx="2"/>
-          <rect x="582" y="52" width="24" height="29" rx="2"/><rect x="112" y="231" width="12" height="12" rx="1"/>
-        </g>
-        <g fill="none" stroke="#3AA0FF" stroke-linejoin="round">
-          <path d="M582 72 L118 72 L118 365" stroke-width="5"/><path d="M508 110 L437 110 Q405 110 381 72" stroke-width="5"/>
-          <rect x="114" y="82" width="17" height="149" stroke-width="1.5"/><path d="M120 272 L151 272" stroke-width="4"/>
-        </g>
-        <circle cx="118" cy="373" r="29" fill="none" stroke="#FFB86B" stroke-width="1" stroke-dasharray="4 3"/>
-        <circle cx="118" cy="373" r="5" fill="#FFB86B"/>
-        <g stroke="#8592AD" stroke-width=".7" fill="none">
-          <line x1="60" y1="30" x2="508" y2="30" marker-start="url(#dm)" marker-end="url(#dm)"/>
-          <line x1="508" y1="30" x2="606" y2="30" marker-start="url(#dm)" marker-end="url(#dm)"/>
-          <line x1="640" y1="110" x2="640" y2="373" marker-start="url(#dm)" marker-end="url(#dm)"/>
-          <g stroke-dasharray="3 3" stroke-width=".5"><line x1="508" y1="26" x2="508" y2="100"/><line x1="518" y1="110" x2="644" y2="110"/><line x1="124" y1="373" x2="644" y2="373"/></g>
-        </g>
-        <circle cx="508" cy="110" r="10" fill="#F4F7FC"/><text class="lt" x="508" y="114" text-anchor="middle">0</text>
-        <g fill="#3AA0FF">
-          <circle cx="582" cy="72" r="9"/><circle cx="437" cy="124" r="9"/><circle cx="381" cy="58" r="9"/><circle cx="118" cy="58" r="9"/>
-          <circle cx="142" cy="156" r="9"/><circle cx="78" cy="152" r="9"/><circle cx="170" cy="152" r="9"/><circle cx="98" cy="237" r="9"/>
-          <circle cx="204" cy="291" r="9"/><circle cx="162" cy="373" r="9"/>
-        </g>
-        <g><text class="lt" x="582" y="76" text-anchor="middle">A</text><text class="lt" x="437" y="128" text-anchor="middle">B</text>
-          <text class="lt" x="381" y="62" text-anchor="middle">C</text><text class="lt" x="118" y="62" text-anchor="middle">D</text>
-          <text class="lt" x="142" y="160" text-anchor="middle">E</text><text class="lt" x="78" y="156" text-anchor="middle">F</text>
-          <text class="lt" x="170" y="156" text-anchor="middle">G</text><text class="lt" x="98" y="241" text-anchor="middle">H</text>
-          <text class="lt" x="204" y="295" text-anchor="middle">J</text><text class="lt" x="162" y="377" text-anchor="middle">K</text></g>
-        <text x="545" y="146" text-anchor="middle">ERECTOR 1</text><text x="594" y="96" text-anchor="middle">ERECTOR 2</text>
-        <text x="300" y="64" text-anchor="middle">BUFFER LINE 37.8 m</text>
-        <text x="200" y="400">ROBOT PALLETISE · R2.4 REACH</text>
-        <text x="284" y="22" text-anchor="middle">37.4 m TO WEST RACK FACE</text><text x="557" y="22" text-anchor="middle">8.2 m</text>
-        <text x="632" y="245" text-anchor="end">21.9 m</text>
-        <text x="60" y="430">N ↑ = TOP OF DRAWING · 0 = ERECTOR 1 DISCHARGE, WEST FACE</text>
-      </svg>
-    </div>
+    <div class="sh"><span class="n">06</span><h2>Set-out drawing: one datum</h2><span class="tag crit">ORI-WSS-SET-001</span></div>
+    <p class="so-intro"><b>Datum DC = the internal steel column</b> on the grid line through the pick cell (I-section, about 580 mm E–W × 300 mm N–S). Every point is X / Y in mm from the column <b>centre</b>: tape to a face and add half. +X = east (towards the erectors), +Y = north (top of drawing).</p>
+    <a class="plan" href="setout-plan.jpg" target="_blank" rel="noopener" style="display:block"><img src="setout-plan.jpg" alt="Set-out plan with datum column DC and points A to L" style="display:block;width:100%;height:auto;border-radius:8px;background:#fff"></a>
+    <div class="actions" style="margin:4px 0 8px"><a class="btn pri" href="ORI-WSS-SET-001-RevA.pdf" target="_blank" rel="noopener" style="text-decoration:none">Open A3 PDF</a><a class="btn" href="setout-plan.jpg" target="_blank" rel="noopener" style="text-decoration:none">Zoom plan</a></div>
+    <div class="why" style="margin:10px 0 6px"><b>Check scale first.</b> DC → CK1 should be <b>12,190</b> and DC → CK2 about <b>11,680</b> north. If either is out by more than ~100 mm, stop and rescale before setting out. Then snap an X chalk line along the grid through DC and a Y line square to it (3-4-5), and measure every point square off those two lines.</div>
     <div id="pts"></div>
-    <div class="foot">
-      <div><div class="k">Footprint E–W</div><div class="v">≈ 45.6 m</div><div class="nt" style="font-size:13px;color:var(--soft)">37.4 W → 8.2 E</div></div>
-      <div><div class="k">Footprint N–S</div><div class="v">≈ 29.1 m</div><div class="nt" style="font-size:13px;color:var(--soft)">4.8 N → 24.3 S, incl. robot reach</div></div>
-      <div><div class="k">Key line</div><div class="v">32.5 m W</div><div class="nt" style="font-size:13px;color:var(--soft)">Order start, cell, checkweigh, merch, robot</div></div>
-    </div>
-    <div class="why" style="margin-top:16px"><b>Check on site before measuring.</b> (1) Does the building match the drawing's scale? Measure 15–20 m from the erectors along the buffer route; if the column grid is out, every distance further west is out by the same proportion. (2) Can the erectors move or be turned? If yes, the datum moves too. (3) Is drawing north the building's real north? "West" should be the dock side.</div>
+    <div class="why" style="margin-top:16px;border-left-color:#FF8A7A;background:rgba(255,138,122,.10)"><b>Open on site.</b> A double line (wall, fence or kerb?) runs south from DC at x ≈ −88.5. As drawn it crosses flow racks Z5–Z8 (H) and the merch shelf (K), so they may need to shift about 1.5 m west. Also confirm that drawing north is the building's real north: the dock side should be west (−X).</div>
   </section>
 
   <section>
@@ -288,19 +247,22 @@ var SECTIONS = [
 ];
 var KIT = ['Laser measure','LAY-003 Rev B printed A3','Hi-vis','Safety boots','USB stick','Phone: 1 photo per column bay'];
 var POINTS = [
- ['0','Erector 1 discharge','0 · datum','Body 2.0 m (E–W) × 2.4 m (N–S), 1.65 S to 0.75 N. Blank magazine at the south end. Discharge 650 mm above floor.'],
- ['A','Erector 2 discharge','6.2 E · 3.2 N','Same body size, 2.4 N to 4.8 N. Feeds straight onto the buffer line.'],
- ['B','Erector 1 outfeed bend','5.9 W · on datum line','Erector 1 boxes run straight west to here, then bend north.'],
- ['C','Erector 1 merges into buffer line','~10.7 W · 3.2 N',''],
- ['—','Buffer / accumulation line','along 3.2 N','37.8 m long, 6.2 E to 31.6 W. Conveyor height rises 650 → 900 mm along the run.'],
- ['D','Order start (LPN applied), corner','32.5 W · 3.2 N','Line turns south into the pick cell.'],
- ['E','PTL pick cell, 8 double-sided stations','centreline 32.1 W','Two lanes, 1.32 m wide overall. 2.3 N to 10.1 S (12.4 m). Belt 900 mm.'],
- ['F','Flow racks Z1–Z4 (west)','34.3 → 37.4 W','3.0 m deep, 2.2 N to 9.1 S (11.3 m, 4 bays @ 2.79 m). Pick aisle 1.54 m.'],
- ['G','Flow racks Z5–Z8 (east)','26.7 → 29.7 W','Same size. Pick aisle 1.79 m.'],
- ['H','Checkweigher','32.5 W · 10.1–11.1 S','At the cell exit.'],
- ['J','Merch + notes insert spur','branches at 32.5 W · 13.5 S','Runs 2.7 m east to its own flow shelf: 26.8–29.8 W, 13.8–16.5 S.'],
- ['K','Robot palletiser (IRB 460) centre','32.5 W · 21.9 S','2.4 m reach: 30.1–34.9 W, 19.5–24.3 S. Allow ~6 × 6 m for guarding. Feed conveyor from cell 11.2 m.']
+ ['DC','Datum column centre',0,0,'Internal steel column, I-section ~580 × 300'],
+ ['A','Erector 1 discharge',28270,-860,'W face of body, discharge CL. Body 2.0 × 2.4 m'],
+ ['B','Erector 2 discharge',34450,2320,'W face of body, discharge CL'],
+ ['C','Erector 1 outfeed bend',22330,-860,'Conveyor CL'],
+ ['D','Merge into buffer line',17550,2320,'Conveyor CL'],
+ ['E','Order start corner (LPN)',-4210,2320,'Buffer line CL turns south'],
+ ['F','PTL cell, north end',-3860,1440,'Lanes X −4,520 → −3,200; runs to Y −10,930'],
+ ['G','Flow racks Z1–Z4, NW corner',-9080,1340,'To X −6,060, Y −9,940 (3.0 × 11.3 m)'],
+ ['H','Flow racks Z5–Z8, NE corner',1610,1340,'To X −1,410, Y −9,940. ⚠ Clash: check line south of DC'],
+ ['J','Checkweigher, north edge',-4210,-10930,'To Y −11,940'],
+ ['K','Merch shelf, NE corner',1500,-14670,'To X −1,490, Y −17,370. ⚠ Clash: check line south of DC'],
+ ['L','Robot centre (IRB 460)',-4210,-22780,'R2,400 reach; allow ~6 × 6 m guarding'],
+ ['CK1','West wall column, same grid line',-12190,0,'Scale check'],
+ ['CK2','North wall column',-310,11680,'Scale check']
 ];
+var fmt = function(n){ return n === 0 ? '0' : (n > 0 ? '+' : '−') + Math.abs(n).toLocaleString('en-GB'); };
 var FIGS = [
  ['f_upo','Units / order'],['f_cpd','Cartons / day (avg · peak)'],['f_ph','Peak hour (cartons)'],
  ['f_ctn','Carton sizes (count)'],['f_head','Labour headcount / shift'],['f_tpo','Time per order (s)'],
@@ -334,10 +296,10 @@ document.getElementById('sections').innerHTML = SECTIONS.map(function(s){
 }).join('');
 document.getElementById('kit').innerHTML = KIT.map(function(k,i){ return '<button class="chip" data-kit="k'+i+'">'+esc(k)+'</button>'; }).join('');
 document.getElementById('pts').innerHTML = POINTS.map(function(p, i){
-  return '<div class="pt"><span class="l'+(p[0]==='0'?' d':'')+'">'+esc(p[0])+'</span>'+
-    '<span class="t">'+esc(p[1])+'</span><span class="xy">'+esc(p[2])+'</span>'+
-    (p[3] ? '<span class="nt">'+esc(p[3])+'</span>' : '<span></span>')+
-    '<input type="text" data-k="so.'+i+'" placeholder="Measured on site"></div>';
+  return '<div class="pt"><span class="l'+(p[0]==='DC'?' d':'')+'" style="'+(p[0].length>1?'font-size:10.5px':'')+'">'+esc(p[0])+'</span>'+
+    '<span class="t">'+esc(p[1])+'</span><span class="xy">X '+fmt(p[2])+' · Y '+fmt(p[3])+'</span>'+
+    '<span class="nt"'+(p[4].indexOf('⚠')>-1?' style="color:#FF8A7A"':'')+'>'+esc(p[4])+'</span>'+
+    '<input type="text" data-k="sd.'+p[0]+'" placeholder="Measured X / Y"></div>';
 }).join('');
 document.getElementById('figs').innerHTML = FIGS.map(function(f){
   return '<div class="fig"><label>'+esc(f[1])+'</label><input type="text" data-k="'+f[0]+'"></div>';
@@ -560,8 +522,8 @@ function summary(){
     });
     L.push('');
   });
-  var so = POINTS.map(function(p, i){ var m = (v['so.'+i]||'').trim(); return m ? p[0]+' '+p[1]+' (design '+p[2]+'): measured '+m : ''; }).filter(Boolean);
-  if (so.length){ L.push('06 SET-OUT FROM ERECTORS (datum 0 = Erector 1 discharge)'); L = L.concat(so); L.push(''); }
+  var so = POINTS.map(function(p){ var m = (v['sd.'+p[0]]||'').trim(); return m ? p[0]+' '+p[1]+' (design X '+fmt(p[2])+' Y '+fmt(p[3])+'): measured '+m : ''; }).filter(Boolean);
+  if (so.length){ L.push('06 SET-OUT (datum DC = internal column centre)'); L = L.concat(so); L.push(''); }
   L.push('KEY FIGURES');
   FIGS.forEach(function(f){ L.push(f[1]+': '+((v[f[0]]||'').trim()||'-')); });
   if ((v.notes||'').trim()){ L.push(''); L.push('NOTES'); L.push(v.notes.trim()); }

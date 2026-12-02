@@ -225,7 +225,9 @@ export async function onRequest(context) {
     return new Response(PIN_PAGE, { status: 401, headers: { 'Content-Type': 'text/html; charset=utf-8', ...baseHeaders } });
   }
 
-  const assetRes = await env.ASSETS.fetch(new URL(`${BASE}/index.html`, url.origin));
+  // drawing files (set-out PNG/JPG/PDF) live next to the page, still behind the PIN
+  const isFile = /^[\w.-]+\.(png|jpe?g|pdf)$/i.test(path.slice(BASE.length + 1));
+  const assetRes = await env.ASSETS.fetch(new URL(isFile ? path : `${BASE}/index.html`, url.origin));
   const h = new Headers(assetRes.headers);
   h.set('Cache-Control', 'no-store');
   h.set('X-Robots-Tag', 'noindex, nofollow');
