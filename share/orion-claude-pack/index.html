@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orion house style - Claude pack</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Install guide and file pack that makes Claude produce every Orion MIS document, deck and presentation in the British Technology House style by default. Shows the five visual rules, previews of the two page templates, install steps for Claude Code and claude.ai, and every file of the skill with a copy button. Dark navy page with blue accents, like a brand guideline or onboarding page.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#060A16;--navy:#0B1428;--panel:#101C36;--line:rgba(150,180,230,.18);--white:#F4F7FC;--text:#C9D3E6;--lead:#DCE4F2;--soft:#8592AD;--acc:#3AA0FF;--wash:rgba(58,160,255,.10);--edge:rgba(58,160,255,.5);--ok:#7CF3D0;--warn:#FFB547}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.6}
+body{position:relative}
+.grid{position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:46px 46px;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:40px clamp(16px,4vw,56px) 80px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
+.top img{height:34px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.label{color:var(--acc);display:inline-flex;align-items:center;gap:.6em;margin:0 0 14px}
+.label::before{content:"";width:4px;height:1.3em;background:var(--acc)}
+.top .mono{color:var(--white)}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;color:var(--white);letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.02;font-weight:700}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.08;font-weight:700;margin-bottom:18px}
+h3{font-size:1.05rem;font-weight:600;margin-bottom:6px}
+h1 span,h2 span{color:var(--acc)}
+.lead{font-size:1.15rem;color:var(--lead);max-width:720px;margin:22px 0 0}
+p{margin:0 0 12px}
+section{margin-top:72px}
+.card{background:linear-gradient(160deg,rgba(20,36,70,.9),rgba(11,20,40,.9));border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+.card.hot{border-color:var(--acc)}
+.card.warn{border-color:var(--warn)}
+.card .cl{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.card.warn .cl{color:var(--warn)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:820px){.g2,.g5{grid-template-columns:1fr}}
+.rule{border-left:4px solid var(--acc);padding-left:14px}
+.rule .n{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:2rem;color:var(--white);line-height:.9}
+.rule .u{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:8px 0 6px}
+.rule p{font-size:.9rem;margin:0}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+figure{margin:0}
+figure img{width:100%;display:block;border-radius:10px;border:1px solid var(--line)}
+figcaption{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-top:8px}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 44px;border-bottom:1px solid var(--line)}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:14px;font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;color:var(--acc)}
+code{font-family:"IBM Plex Mono",monospace;font-size:.85em;color:var(--white);background:var(--panel);padding:1px 6px;border-radius:4px}
+pre{font-family:"IBM Plex Mono",monospace;font-size:.78rem;line-height:1.5;color:var(--text);background:#040712;border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow:auto;max-height:520px;margin:0;white-space:pre;tab-size:2}
+pre.cmd{max-height:none;color:var(--white)}
+details.file{border:1px solid var(--line);border-radius:12px;background:rgba(16,28,54,.5);margin-bottom:12px;overflow:hidden}
+details.file summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 18px;align-items:center}
+details.file summary::-webkit-details-marker{display:none}
+details.file summary::after{content:"+";grid-column:2;grid-row:1/3;font-family:"IBM Plex Mono",monospace;color:var(--acc);font-size:1.2rem}
+details.file[open] summary::after{content:"\2013"}
+.fname{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--white)}
+.fdesc{font-size:.88rem;color:var(--text)}
+.fpath{grid-column:1;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;color:var(--soft)}
+.fbar{display:flex;justify-content:space-between;align-items:center;padding:0 18px 10px}
+.fsize{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+details.file pre{border-radius:0;border-left:0;border-right:0;border-bottom:0}
+button.copy{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);background:var(--wash);border:1px solid var(--acc);border-radius:99px;padding:7px 14px;cursor:pointer}
+button.copy:hover{background:rgba(58,160,255,.2)}
+button.copy.done{color:var(--ok);border-color:var(--ok);background:rgba(124,243,208,.08)}
+.foot{margin-top:80px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--soft)}
+.tree{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--text);line-height:1.7}
+.tree b{color:var(--white);font-weight:500}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.g3{grid-template-columns:1fr 1fr}}
+figure.dl img{aspect-ratio:16/9;object-fit:contain;padding:10px}
+figure.dl figcaption{text-transform:none;letter-spacing:.02em;color:var(--white)}
+figure.dl figcaption span{color:var(--soft)}
+.dlbtn{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--acc);border-radius:99px;padding:9px 18px;text-decoration:none;font-weight:600;margin:2px 0}
+.dlbtn:hover{background:#5BB2FF}
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<div class="wrap">
+  <div class="top"><img src="f/orion-logo-white.png" alt="Orion"><div class="mono">British Technology House &middot; Claude pack</div></div>
+
+  <div class="label mono">For Chris and Liam &middot; 9 December 2026</div>
+  <h1>One style.<br>Every document.<br><span>By default.</span></h1>
+  <p class="lead">This pack makes your own Claude produce every Orion deck, proposal, manual, RAMS, SOP and options paper in the British Technology House style without being asked. Install it once; from then on "put a deck together for X" comes back looking like the brochure.</p>
+  <p style="margin-top:22px"><a class="dlbtn" href="pack.zip">Download the pack (zip, 2 MB)</a></p>
+
+  <section>
+    <div class="label mono">What you get</div>
+    <h2>Two templates, <span>one skill.</span></h2>
+    <div class="g2">
+      <figure><img src="f/preview-deck.jpg" alt="Deck template cover"><figcaption>Deck &middot; A4 landscape &middot; template-deck-landscape.html</figcaption></figure>
+      <figure><img src="f/preview-doc.jpg" alt="Document template cover"><figcaption>Document &middot; A4 portrait &middot; template-document-portrait.html</figcaption></figure>
+      <figure><img src="f/preview-deck2.jpg" alt="Deck template us-vs-them page"><figcaption>Deck page 02 &middot; us vs them</figcaption></figure>
+      <figure><img src="f/preview-doc2.jpg" alt="Document template summary page"><figcaption>Document page 02 &middot; contents and summary</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="label mono">The look</div>
+    <h2>Five rules that are <span>the whole style.</span></h2>
+    <div class="g5">
+      <div class="rule"><div class="n">01</div><div class="u">Ink pages</div><p><span class="sw" style="background:#060A16"></span>#060A16 with a faint 12 mm blueprint grid. Never white.</p></div>
+      <div class="rule"><div class="n">02</div><div class="u">One blue phrase</div><p>Space Grotesk 700 headings, exactly one phrase in <span class="sw" style="background:#3AA0FF"></span>#3AA0FF.</p></div>
+      <div class="rule"><div class="n">03</div><div class="u">Mono labels</div><p>IBM Plex Mono, uppercase, wide tracking, blue tick in front.</p></div>
+      <div class="rule"><div class="n">04</div><div class="u">Big real numbers</div><p>On a blue left rule, each from a source you can name.</p></div>
+      <div class="rule"><div class="n">05</div><div class="u">Real photography</div><p>Graded site stills shaded into the ink. No stock, no placeholder blocks.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label mono">Install &middot; Claude Code</div>
+    <h2>Three steps, <span>then it is the default.</span></h2>
+    <div class="g2">
+      <div>
+        <ol class="steps">
+          <li><a class="dlbtn" href="pack.zip">Download the pack (zip, 2 MB)</a> and unzip it anywhere. It holds the skill folder with the logos, stills and templates ready-made.</li>
+          <li>Copy <code>skills\orion-house-style</code> to <code>C:\Users\&lt;you&gt;\.claude\skills\orion-house-style</code>. On a Mac, <code>~/.claude/skills/orion-house-style</code>. <code>SKILL.md</code> must be at the top of that folder.</li>
+          <li>Open <code>C:\Users\&lt;you&gt;\.claude\CLAUDE.md</code> (create it if missing) and paste in the first file below, the CLAUDE.md addition. Start a new session.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="card hot"><div class="cl">PowerShell &middot; run from the unzipped folder</div>
+<pre class="cmd">Copy-Item -Recurse -Force ".\skills\orion-house-style" "$env:USERPROFILE\.claude\skills\orion-house-style"
+Add-Content "$env:USERPROFILE\.claude\CLAUDE.md" (Get-Content ".\CLAUDE-global-snippet.md" -Raw)
+pip install pymupdf</pre></div>
+        <div class="card" style="margin-top:14px"><div class="cl">Test it</div><p style="margin:0">Ask: "Two-page deck on Helix for a parcel carrier." It should come back dark, Space Grotesk headings, one blue phrase each, as HTML plus a PDF. White or PowerPoint means the skill folder is in the wrong place.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label mono">Install &middot; claude.ai chat app</div>
+    <h2>A Project does <span>the same job.</span></h2>
+    <ol class="steps">
+      <li>Create a Project called "Orion house style".</li>
+      <li>Paste the second file below (the part under the line) into the Project's Instructions.</li>
+      <li>Upload to the Project's knowledge: <code>SKILL.md</code>, the three <code>references/</code> files, <code>orion-tokens.css</code> and the two templates. Take them from the zip.</li>
+      <li>Start every Orion document chat inside that Project. The chat app cannot use the stills and logos directly; it will leave image slots for you to fill from the zip.</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="label mono">Rules that are not about looks</div>
+    <h2>What Claude will <span>refuse to do for you.</span></h2>
+    <div class="g2">
+      <div class="card"><div class="cl">Positioning</div><p>Orion is a British technology house that builds its own sorter, software and controls. It never calls Orion an integrator. Every sales document offers the three ways to buy: per parcel, per month, outright.</p></div>
+      <div class="card"><div class="cl">Writing</div><p>Plain engineering language. Each sentence is a claim a design-review minute could carry unchanged. No marketing words, no flourishes, estimates labelled EST.</p></div>
+      <div class="card warn"><div class="cl">Never in a customer or public document</div><p>Cost, margin, buy prices, per-parcel rates outside a priced proposal, another customer's name or logo, internal codenames, capacity we have not demonstrated. The render script fails the build if cost or margin language survives.</p></div>
+      <div class="card"><div class="cl">Numbering</div><p><code>ORI-SITE-TYPE-001 Rev A</code> on the cover pill, in the footer and in the filename, addressed to the exact contracting entity. HTML and PDF saved together in the job folder.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label mono">Folder layout</div>
+    <h2>What is <span>in the zip.</span></h2>
+    <div class="card"><div class="tree">
+<b>Orion house style - Claude pack/</b><br>
+&nbsp;&nbsp;README.md &middot; CLAUDE-global-snippet.md &middot; claude-ai-project-instructions.md<br>
+&nbsp;&nbsp;<b>skills/orion-house-style/</b><br>
+&nbsp;&nbsp;&nbsp;&nbsp;SKILL.md &middot; template-deck-landscape.html &middot; template-document-portrait.html<br>
+&nbsp;&nbsp;&nbsp;&nbsp;references/ &nbsp;visual-system.md &middot; writing-and-positioning.md &middot; document-types.md<br>
+&nbsp;&nbsp;&nbsp;&nbsp;assets/ &nbsp;orion-tokens.css &middot; logos/ (orion-logo-white, orion-logo, orion-helios-logo) &middot; stills/ (8 graded JPGs)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;scripts/ &nbsp;render_pdf.py
+</div></div>
+  </section>
+
+
+  <section id="images">
+    <div class="label mono">Images</div>
+    <h2>Logos and stills, <span>save each one.</span></h2>
+    <p style="max-width:720px">All of these are in the zip. Click one to open it full size, or save it into <code>assets/logos</code> or <code>assets/stills</code> inside your skill folder. The two templates expect exactly these filenames.</p>
+    <h3>assets/logos</h3>
+    <div class="g3 dls"><figure class="dl"><a href="f/logos-orion-logo-white.png" target="_blank" rel="noopener"><img src="f/logos-orion-logo-white.png" alt="orion-logo-white.png" style="background:#101C36"></a><figcaption>orion-logo-white.png<br><span>ORION wordmark, white - the one for every dark page</span></figcaption></figure><figure class="dl"><a href="f/logos-orion-helios-logo.png" target="_blank" rel="noopener"><img src="f/logos-orion-helios-logo.png" alt="orion-helios-logo.png" style="background:#101C36"></a><figcaption>orion-helios-logo.png<br><span>HeliOS lock-up - navy / sky / white, dark backgrounds only</span></figcaption></figure><figure class="dl"><a href="f/logos-orion-logo.png" target="_blank" rel="noopener"><img src="f/logos-orion-logo.png" alt="orion-logo.png" style="background:#101C36"></a><figcaption>orion-logo.png<br><span>ORION wordmark, navy - light surfaces only, never pages</span></figcaption></figure></div>
+    <h3 style="margin-top:22px">assets/stills</h3>
+    <div class="g3 dls"><figure class="dl"><a href="f/stills-helix-wheels.jpg" target="_blank" rel="noopener"><img src="f/stills-helix-wheels.jpg" alt="helix-wheels.jpg" style="background:#060A16"></a><figcaption>helix-wheels.jpg<br><span>Helix hardware, covers</span></figcaption></figure><figure class="dl"><a href="f/stills-helix-module.jpg" target="_blank" rel="noopener"><img src="f/stills-helix-module.jpg" alt="helix-module.jpg" style="background:#060A16"></a><figcaption>helix-module.jpg<br><span>Helix product page</span></figcaption></figure><figure class="dl"><a href="f/stills-helix-jupiter-banks.jpg" target="_blank" rel="noopener"><img src="f/stills-helix-jupiter-banks.jpg" alt="helix-jupiter-banks.jpg" style="background:#060A16"></a><figcaption>helix-jupiter-banks.jpg<br><span>Sorter line, scale</span></figcaption></figure><figure class="dl"><a href="f/stills-jupiter-hall.jpg" target="_blank" rel="noopener"><img src="f/stills-jupiter-hall.jpg" alt="jupiter-hall.jpg" style="background:#060A16"></a><figcaption>jupiter-hall.jpg<br><span>Site covers, live result</span></figcaption></figure><figure class="dl"><a href="f/stills-scan-tunnel.jpg" target="_blank" rel="noopener"><img src="f/stills-scan-tunnel.jpg" alt="scan-tunnel.jpg" style="background:#060A16"></a><figcaption>scan-tunnel.jpg<br><span>Induction and scanning</span></figcaption></figure><figure class="dl"><a href="f/stills-helix-factory.jpg" target="_blank" rel="noopener"><img src="f/stills-helix-factory.jpg" alt="helix-factory.jpg" style="background:#060A16"></a><figcaption>helix-factory.jpg<br><span>Built here</span></figcaption></figure><figure class="dl"><a href="f/stills-helios-chute-board.jpg" target="_blank" rel="noopener"><img src="f/stills-helios-chute-board.jpg" alt="helios-chute-board.jpg" style="background:#060A16"></a><figcaption>helios-chute-board.jpg<br><span>HeliOS in use - APC documents only</span></figcaption></figure><figure class="dl"><a href="f/stills-helios-twin.jpg" target="_blank" rel="noopener"><img src="f/stills-helios-twin.jpg" alt="helios-twin.jpg" style="background:#060A16"></a><figcaption>helios-twin.jpg<br><span>HeliOS digital twin</span></figcaption></figure></div>
+  </section>
+
+  <section>
+    <div class="label mono">The files</div>
+    <h2>Every text file, <span>ready to copy.</span></h2>
+    <p style="max-width:720px">Open a file and press Copy. Paste into a file of the same name at the path shown. Everything below is also in the zip; this is for checking or copying one file.</p>
+    
+<details class="file" id="f0">
+  <summary><span class="fname">~/.claude/CLAUDE.md addition</span><span class="fdesc">Paste into your global CLAUDE.md. Makes the style the default in every session.</span><span class="fpath">CLAUDE-global-snippet.md</span></summary>
+  <div class="fbar"><button class="copy" data-target="c0">Copy file</button><span class="fsize">2 KB</span></div>
+  <pre id="c0"># Orion MIS - house style (paste into ~/.claude/CLAUDE.md)
+
+## Orion house style is the default
+
+Every document, deck, presentation, proposal, quotation, manual, RAMS, SOP, options paper, one-pager, share page or graphic made for Orion MIS uses the **British Technology House** style. Before producing any of these, read `~/.claude/skills/orion-house-style/SKILL.md` and follow it. Never produce a white-page document, a generic slide look, or a PowerPoint/Word file unless I ask for that format by name.
+
+The five rules, in case the skill is not loaded:
+1. Ink background `#060A16` with a faint 12 mm blueprint grid. Never white pages.
+2. Space Grotesk 700 headings, tight tracking, with exactly one phrase in blue `#3AA0FF` per heading.
+3. IBM Plex Mono uppercase labels, wide tracking, with a short blue tick in front.
+4. Big real numbers with a blue left rule, each from a source we can name.
+5. Real photography (graded stills in the skill&#x27;s `assets/stills/`) shaded into the ink. No stock, no placeholder blocks.
+
+## Writing
+
+Plain factual engineering language. Each sentence is a claim a design-review minute could carry unchanged. No marketing words, no rhetorical flourishes. British spelling. State prices plainly, excl. VAT. Label estimates EST. Put a commitment&#x27;s condition in the same sentence as the commitment.
+
+## Positioning
+
+Orion is a **British technology house** that builds its own sorter (Helix), software (HeliOS) and controls. **Never call Orion an integrator.** Compare against integrators who resell: &quot;Integrators resell. We build.&quot; Always offer three ways to buy: pay per parcel, pay per month (HeliOS subscription), buy outright.
+
+## Never in a customer or public document
+
+Cost, margin, buy prices, per-parcel rates or tariffs (unless it is a priced proposal to that customer), another customer&#x27;s name or logo, internal codenames, or capacity we have not demonstrated. Customer documents are numbered `ORI-SITE-TYPE-001 Rev A`, addressed to the exact contracting entity, and delivered as HTML + PDF saved together in the job folder.
+
+## Output
+
+Fixed-page HTML from the skill&#x27;s templates (A4 landscape for decks, A4 portrait for documents), rendered to PDF with the skill&#x27;s `scripts/render_pdf.py`, which also checks for leaked cost or margin language. Show the PDF and say what was checked.
+</pre>
+</details>
+<details class="file" id="f1">
+  <summary><span class="fname">claude.ai Project instructions</span><span class="fdesc">For the chat app: paste the part below the line into a Project&#x27;s Instructions.</span><span class="fpath">claude-ai-project-instructions.md</span></summary>
+  <div class="fbar"><button class="copy" data-target="c1">Copy file</button><span class="fsize">2 KB</span></div>
+  <pre id="c1"># Orion house style - instructions for a claude.ai Project
+
+Paste everything below the line into the Project&#x27;s &quot;Instructions&quot; box, then upload these files to the Project&#x27;s knowledge: `skills/orion-house-style/SKILL.md`, the three files in `references/`, `assets/orion-tokens.css`, and the two `template-*.html` files. (Stills and logos cannot be used by claude.ai directly; download the pack for those.)
+
+---
+
+You produce documents, decks, proposals, manuals and graphics for Orion MIS, a British technology house in warehouse automation that designs and builds its own sorter (Helix), software (HeliOS) and controls. Read the uploaded `SKILL.md` and `references/` before any output and follow them exactly.
+
+**Look.** Every page is dark ink `#060A16` with a faint 12 mm blueprint grid. Headings are Space Grotesk 700 in white `#F4F7FC` with exactly one phrase in blue `#3AA0FF`. Labels are IBM Plex Mono uppercase, wide tracking, with a short blue tick in front. Body text is Inter `#C9D3E6`. Big real numbers sit on a blue left rule. Photographs are real site stills shaded into the ink. Never white pages, never stock photos, never placeholder blocks. Mint `#7CF3D0` only for live/OK states, amber `#FFB547` only for warnings.
+
+**Formats.** Decks are A4 landscape, one fixed `&lt;section class=&quot;pg&quot;&gt;` per slide, built from `template-deck-landscape.html`. Documents are A4 portrait, one fixed `&lt;section class=&quot;page&quot;&gt;` per page, built from `template-document-portrait.html`. Output a single self-contained HTML file. If asked for a deck without a format, produce this HTML, not PowerPoint.
+
+**Writing.** Plain factual engineering language: subject, mechanism, consequence. No marketing words or rhetorical flourishes. British spelling, dates as `9 December 2026`, money as `£346,433` excl. VAT, units with a space (`200 mm`). Label estimates EST. A commitment carries its condition in the same sentence.
+
+**Positioning.** Orion is a British technology house. Never call Orion an integrator. Compare against integrators who resell third-party kit. Always offer three ways to buy: pay per parcel, pay per month (HeliOS subscription), buy outright. Real results only with their source: Jupiter at APC Cannock went from 4,500 / hr (Oct 2026) to a 13,000 / hr peak (Nov 2026) on mixed freight; Helix needs a 200 mm gap.
+
+**Never in a customer or public document:** cost, margin, buy prices, per-parcel rates or tariffs (except in a priced proposal to that customer), another customer&#x27;s name or logo, internal codenames, undemonstrated capacity.
+
+**Numbering.** `ORI-SITE-TYPE-001 Rev A` (EXEC proposal, PRO product proposal, OPT options, TML timeline, TST test plan, OM manual, RAMS, SOP). The rev letter appears on the cover pill, in the running footer and in the filename. Address the exact contracting entity.
+
+**Before you finish**, check: one blue phrase per heading, every label has its tick, nothing clipped at the bottom of a fixed page, doc number and rev consistent, no cost or margin language, three ways to buy present in any sales document.
+</pre>
+</details>
+<details class="file" id="f2">
+  <summary><span class="fname">SKILL.md</span><span class="fdesc">The skill entry point. Must sit at the top of the skill folder.</span><span class="fpath">skills/orion-house-style/SKILL.md</span></summary>
+  <div class="fbar"><button class="copy" data-target="c2">Copy file</button><span class="fsize">6 KB</span></div>
+  <pre id="c2">---
+name: orion-house-style
+description: Orion MIS house style (&quot;British Technology House&quot;, Nov 2026) for every outward-facing or internal document, deck, presentation, proposal, quotation, manual, RAMS, SOP, options paper, one-pager, share page or LinkedIn graphic. Use it whenever the user is making anything Orion-branded, whether or not they say &quot;house style&quot; - &quot;put a deck together&quot;, &quot;write this up for the customer&quot;, &quot;make a PDF&quot;, &quot;quote this&quot;, &quot;RAMS for X&quot;, &quot;a page for Chris to present&quot;. It holds the colours, type, page furniture, two page templates (A4 landscape deck, A4 portrait document), the writing register, the positioning rules, document numbering and the PDF render-and-check step. Apply it by default; never fall back to a white template or a generic slide look.
+---
+
+# Orion MIS - house style
+
+Orion MIS is a British technology house in warehouse automation. It designs and builds its own sorter (Helix), its own software (HeliOS) and its own controls, and installs conveyor systems around them. Customers are blue-chip operations (parcel carriers, grocery, fashion, drinks). Every document has to look like it came from the same company and read like it was written by a competent engineer.
+
+Three things matter more than anything else:
+
+1. **One look.** Dark ink pages, blueprint grid, Space Grotesk headings with one blue phrase, mono labels, real photography. Never a white page, never a stock photo, never a placeholder block.
+2. **Factual copy.** Plain engineering language. Every sentence is a claim a design-review minute could carry unchanged.
+3. **Nothing leaks.** Customer documents never carry cost, margin, per-parcel rates or other customers&#x27; names.
+
+## Working sequence
+
+1. **Pick the format.** Deck or presentation -&gt; `template-deck-landscape.html` (A4 landscape, one `&lt;section class=&quot;pg&quot;&gt;` per slide). Document (proposal, manual, RAMS, SOP, options paper, report) -&gt; `template-document-portrait.html` (A4 portrait, one `&lt;section class=&quot;page&quot;&gt;` per page). Both are fixed-page: content never flows across a page boundary, so you decide what goes on each page.
+2. **Copy the template and the `assets/` folder into the job folder.** Rename the HTML by document number: `ORI-SITE-TYPE-001 Rev A - Title.html`. Add drawings and customer logos to that `assets/` folder. Base64-embed the images only if the HTML must travel without its folder.
+3. **Fill it** using the components in `references/visual-system.md`. Read `references/writing-and-positioning.md` before writing any prose. Read `references/document-types.md` for numbering, structure and the commercial rules.
+4. **Render to PDF and verify** with `scripts/render_pdf.py` (headless Edge). It checks the figures you expect are present, superseded figures are absent, and no cost or margin language survives into a customer document.
+5. **Run the send checklist** below, then hand over the PDF and the HTML together. The HTML is the master; the PDF is what the customer opens.
+
+## The look in five rules
+
+1. **Ink background** `#060A16` with a faint 12 mm blueprint grid. Panels step up to `#0B1428` and `#101C36`. Hairlines are `rgba(150,180,230,.18)`.
+2. **Space Grotesk 700** headings, tracking -0.02em, white `#F4F7FC`, with **one phrase in blue** `#3AA0FF` per heading: `&lt;h2&gt;Integrators resell. &lt;span&gt;We build.&lt;/span&gt;&lt;/h2&gt;`.
+3. **IBM Plex Mono** uppercase labels, tracking 0.14em, with a short blue tick before them: `| LIVE RESULT - APC OVERNIGHT`. Labels, captions, chips, table headers, footers.
+4. **Big real numbers** with a blue left rule: `13,000` over `PEAK / HOUR`, `200 mm` over `GAP BETWEEN PARCELS`. Numbers come from a source you can name.
+5. **Real photography shaded into the ink.** Graded stills in `assets/stills/` only, bled to the page edge with a gradient into the ink. No white-boxed images, no stock, no 3D placeholder blocks.
+
+Body text is Inter, `#C9D3E6`, 10 pt in a deck, 9.6 pt in a document. Lead paragraphs `#DCE4F2`. The mint `#7CF3D0` is for live/OK states only, never decoration. Amber `#FFB547` is for warnings and risk only.
+
+Fonts load once per page:
+
+```html
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+```
+
+## Logos
+
+- `assets/logos/orion-logo-white.png` - the ORION wordmark for dark pages. This is the one you use.
+- `assets/logos/orion-helios-logo.png` - HeliOS lock-up: ORION navy `#172A64`, HELI + star + swoosh sky `#08ABE2`, OS white. Designed for dark backgrounds. The old blue/orange HeliOS logo is retired; never use it.
+- `assets/logos/orion-logo.png` - navy wordmark for the rare light surface (an email body, a form). Not for pages.
+- Customer logo goes top-right of the cover and in the running header, separated from Orion&#x27;s by a hairline. Ask for the customer&#x27;s vector logo rather than screenshotting one.
+
+## Send checklist
+
+- Document number and revision letter agree in the cover pill, the running footer and the filename.
+- &quot;Prepared for&quot; names the exact contracting entity, not the group.
+- No cost, margin, buy price or per-parcel rate in a customer document. No other customer named in anything a customer or the public will see.
+- Orion is never called an integrator. The ways to buy (per parcel, per month, HeliOS subscription, buy outright) appear in any sales document.
+- Every number traces to a quote, a BOM, a rate card or a measured result; estimates are labelled EST.
+- Every heading has exactly one blue phrase. Every label has its tick. Every photo is a graded still or a real site photo, shaded into the ink.
+- Nothing has run off the bottom of a fixed page (open the HTML in a browser at 100% and scroll every page).
+- PDF rendered and checked; HTML and PDF saved together in the job folder.
+
+## Files
+
+- `references/visual-system.md` - tokens, page furniture, every component with markup, print rules, embedding drawings, common defects.
+- `references/writing-and-positioning.md` - the writing register, positioning rules, what never goes in external copy.
+- `references/document-types.md` - numbering, document types and their structures, commercial rules (sell = cost / 0.65), revisions.
+- `assets/orion-tokens.css` - the brand tokens as CSS variables (`--o-*`), for web pages and share pages.
+- `template-deck-landscape.html`, `template-document-portrait.html` - working skeletons.
+- `scripts/render_pdf.py` - render and verify.
+</pre>
+</details>
+<details class="file" id="f3">
+  <summary><span class="fname">references/visual-system.md</span><span class="fdesc">Tokens, page furniture, components, photography, print, defects.</span><span class="fpath">skills/orion-house-style/references/visual-system.md</span></summary>
+  <div class="fbar"><button class="copy" data-target="c3">Copy file</button><span class="fsize">8 KB</span></div>
+  <pre id="c3"># Visual system
+
+Everything here is taken from the reference brochure (`Orion - British Technology House - Brochure`, Nov 2026) and the first fixed-page A4 document built in the style (`ORI-CAN-OM-001`, HeliOS user manual). When this file and a memory disagree, the brochure wins.
+
+## Tokens
+
+```css
+:root{
+  --ink:#060A16;    /* page background */
+  --navy:#0B1428;   /* raised band */
+  --panel:#101C36;  /* cards, table bands */
+  --line:rgba(150,180,230,.18);   /* hairlines, grid, borders */
+  --white:#F4F7FC;  /* headings, key numbers */
+  --text:#C9D3E6;   /* body */
+  --lead:#DCE4F2;   /* lead paragraphs */
+  --soft:#8592AD;   /* captions, &quot;them&quot; column, footers */
+  --acc:#3AA0FF;    /* the one blue: highlight phrase, labels, stat rules, ticks */
+  --wash:rgba(58,160,255,.10);  --edge:rgba(58,160,255,.50);
+  --ok:#7CF3D0;     /* live / OK states only */
+  --warn:#FFB547;   /* warnings, risk, decision required */
+  --display:&quot;Space Grotesk&quot;,system-ui,sans-serif;
+  --body:&quot;Inter&quot;,system-ui,sans-serif;
+  --mono:&quot;IBM Plex Mono&quot;,ui-monospace,monospace;
+}
+```
+
+For web pages and share pages use `assets/orion-tokens.css`, which carries the same values with an `--o-` prefix plus ready-made `.o-*` classes.
+
+Type scale (print): deck h1 44 pt, deck h2 28-30 pt, document h2 24 pt, h3 12-13 pt, body 9.6-10 pt, lead 11-12 pt, mono labels 7-8.5 pt. Headings tracking -0.02em; mono labels tracking 0.14em uppercase.
+
+## Two page formats
+
+Both are **fixed pages**: each page is a positioned box of exact A4 size with `overflow:hidden`, one `&lt;section&gt;` per page, `break-after:page`. Content does not flow between pages, so an overfilled page is clipped, not pushed. Check every page in a browser before rendering.
+
+### Deck - A4 landscape (`template-deck-landscape.html`)
+
+```css
+@page{size:297mm 210mm;margin:0}
+.pg{width:297mm;height:210mm;position:relative;overflow:hidden;background:var(--ink);break-after:page}
+```
+
+Page furniture:
+- `.top` - Orion white logo left (9 mm high), mono section label right with blue tick: `01 - Technology house vs integrator`.
+- `.foot` - mono, soft grey: left = document or site name, right = page number or date.
+- `.grid-bg` - 12 mm blueprint grid at 35% opacity, behind everything, 18% when over a photo.
+- Content block positioned absolutely from `left:14mm; top:30-34mm; right:14mm`.
+
+Cover: full-bleed graded still (`.bleed`), `.shade-l` gradient from the left so the left 60% is ink, logo + &quot;British Technology House&quot; top row, mono tag, h1 with the blue phrase on its own line, lead paragraph, one hot chip (call to action), then three stats with blue rules.
+
+Content page patterns that are already proven:
+- **Us vs them**: 0.9fr/2fr grid, heading + two paragraphs left, `.vs` table right with the Orion column lit (`td.us` blue wash and blue side borders).
+- **Big result**: photo bled to the right 60%, one huge number (86 pt) with mono unit, lead, chips for what it handled, rule, two-up before/after numbers.
+- **Product**: 1.05fr/1fr grid, heading + lead + numbered `.step` list left, image with `.cap` right.
+- **Ways to buy**: `.pay` four-card grid, recommended card `.hot`.
+- **Closing**: logo, one line, contact, site URL.
+
+### Document - A4 portrait (`template-document-portrait.html`)
+
+```css
+@page{size:A4;margin:0}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--ink);padding:20mm 16mm;break-after:page}
+```
+
+Page furniture:
+- `.rh` running header: Orion white logo (5.5 mm), hairline separator, customer logo if any; right = short document title. Mono, soft.
+- `.ft` running footer with a hairline above: left = `ORI-XXX-TYPE-001 Rev A` in blue + title + customer, right = `Page 02`.
+- `.grid` blueprint grid; `.content` wrapper at z-index 1.
+- Each page opens with a `.label` (mono, blue tick): `03 - Start of shift`, then an `h2` with one blue phrase.
+
+Cover: `.photo` full-bleed still, `.shade` gradient from the bottom so the lower half is ink, Orion logo top-left and customer logo top-right, document-number pill (`.bar`: `ORI-CAN-OM-001 Rev A - Customer document - Prepared for APC Overnight`), product logo if relevant, h1, `.sub` line (customer, site, audience, date), `.meta` three-up (`k` label over value), and a 3 mm `.stripe` along the bottom in blue (split blue / customer colour when co-branded).
+
+Page 2 is the contents list (`ol.toc`: number, title with a small sub-line, page) followed by the first section.
+
+## Components
+
+**Label with tick** - opens every section:
+```html
+&lt;div class=&quot;label&quot;&gt;04 - Equipment schedule&lt;/div&gt;
+```
+
+**Heading with one blue phrase**:
+```html
+&lt;h2&gt;A wheel sorter that needs a &lt;span&gt;200 mm gap.&lt;/span&gt;&lt;/h2&gt;
+```
+One `&lt;span&gt;` per heading. The blue phrase is the claim, not a random word.
+
+**Stat**:
+```html
+&lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;n&quot;&gt;13,000&lt;/div&gt;&lt;div class=&quot;u&quot;&gt;Peak / hour - Jupiter&lt;/div&gt;&lt;/div&gt;
+```
+
+**Card** (`.card`), **hot card** (`.card.hot`, blue border, for the recommended option or key point), **warning card** (`.card.warn`, amber, for risk and must-not-do). Each card opens with a `.cl` mono label, then one or two short paragraphs.
+
+**Chips** (`.chip`, `.chip.hot`) for lists of handled items, scope tags, options.
+
+**Table**: mono blue uppercase headers with a blue underline, hairline rows, first column white and bold, even rows washed. Money and quantities right-aligned. For a proposal schedule: item number, description with a small mono sub-line, qty, sell price.
+
+**Us-vs-them table** (`.vs`): first column `td.k`, `td.them` soft grey, `td.us` lit. Header `th.us` is solid blue with ink text.
+
+**Steps** (`ol.steps`): mono two-digit counters in blue, hairline between items. **Check list** (`ul.check`): empty blue square before each item, for pre-start checks and sign-offs.
+
+**Figure**: `&lt;figure&gt;&lt;img&gt;&lt;figcaption&gt;` - caption in mono, says what the image shows and what it confirms. Drawings and CAD snips get a hairline border and 2 mm radius. For a callout over a drawing, overlay a positioned div with a 3 px `#DC2626` border rather than editing the image.
+
+**Sign-off block** (RAMS, test plans, acceptance): a table of role / name / signature / date with 14 mm tall light cells (`background:#F4F7FC`) so people can sign in ink after printing.
+
+**Gantt** (timelines): absolutely positioned `.seg` bars over a repeating week grid; milestone = dashed mint vertical with a diamond. Always pair it with a milestone table underneath.
+
+## Photography
+
+Use `assets/stills/` or real site photos. Shade them into the ink with `.shade-l` (from the left), `.shade-b` (from the bottom) or a custom gradient; never box a photo on a plain background and never leave a hard edge against the ink.
+
+| Still | Use for | Notes |
+|---|---|---|
+| helix-wheels.jpg | Helix hardware, covers | Pivot-wheel deck close-up |
+| helix-module.jpg | Helix product page | Single module, Orion-branded, studio background |
+| helix-jupiter-banks.jpg | Sorter line, scale | Wide, 2.9:1 |
+| jupiter-hall.jpg | Site covers, &quot;live result&quot; | Wide, chute numbers visible; no customer logos |
+| scan-tunnel.jpg | Induction / scanning | Blue scan tunnel |
+| helix-factory.jpg | Build / &quot;built here&quot; | Older module on the Fort Road line |
+| helios-chute-board.jpg | HeliOS in use | APC and HeliOS logos visible on the screen: APC documents only, never public or other customers |
+| helios-twin.jpg | HeliOS digital twin | Touchscreen, hands |
+
+Customer-identifying content (logos, slogan boards, chute signage) must not appear in anything public or in another customer&#x27;s document. Check the top third of every frame at full size.
+
+## Print
+
+```css
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{body{background:var(--ink)} .pg,.page{margin:0}}
+```
+
+Without `print-color-adjust:exact` every page prints white. Fonts must be loaded (online) when rendering; the render script waits for them.
+
+Images: keep the `assets/` folder beside the HTML, or base64-embed when the HTML needs to travel alone. A document with two drawings and three stills lands around 5 MB, near the email limit; compress JPEGs to ~1,600 px wide first.
+
+## Common defects
+
+- Heading with no blue phrase, or two.
+- Label without its tick (a bare mono line reads as a caption).
+- A white image boxed on the ink, or a stock photo.
+- Text clipped at the bottom of a fixed page.
+- Revision letter differing between cover pill, footer and filename.
+- Amber or mint used as decoration.
+- Old orange HeliOS logo, or the navy wordmark on a dark page.
+- Light grey text (`--soft`) used for body copy: body is `--text`.
+</pre>
+</details>
+<details class="file" id="f4">
+  <summary><span class="fname">references/writing-and-positioning.md</span><span class="fdesc">Register, positioning, what never goes in external copy.</span><span class="fpath">skills/orion-house-style/references/writing-and-positioning.md</span></summary>
+  <div class="fbar"><button class="copy" data-target="c4">Copy file</button><span class="fsize">3 KB</span></div>
+  <pre id="c4"># Writing register and positioning
+
+## Register
+
+Write as a competent engineer talking to a professional buyer. Short paragraphs. State the price, the rate, the dimension plainly and do not apologise for it.
+
+Each sentence is a factual claim: subject, mechanism, consequence. &quot;Each wheel is driven by a 48 V DC encoder motor and turned by a stepper, so the parcel leaves the deck at the angle the controller set.&quot; Headings and lead-ins name the property (&quot;Driven transfer surface&quot;, &quot;Run-out maintained during power loss&quot;), not the pitch.
+
+**Test:** if a sentence could not appear in a design-review minute unchanged, rewrite it.
+
+Banned: marketing language (&quot;cutting-edge&quot;, &quot;world-class&quot;, &quot;bespoke solutions&quot;, &quot;seamless&quot;) and rhetorical flourishes dressed as engineering talk (&quot;gravity does the rest&quot;, &quot;where it earns its keep&quot;, &quot;buys out the dependency&quot;). No exclamation marks. No &quot;we are delighted&quot;.
+
+Credibility comes from specificity: &quot;53.74 linear metres&quot;, &quot;read rate at or above 99.5% over a 1,000-parcel graded sample&quot;, &quot;£3,025.40 per module&quot;. Where a number is conservative, say why. Where a number is an estimate, label it EST so it can be corrected later rather than silently becoming fact.
+
+A commitment carries its condition in the same sentence: &quot;Live 9 October with a PO by 27 July.&quot;
+
+British spelling. Dates as `9 October 2026`. Money as `£346,433` (no decimals unless the line is under £1,000). Units with a space: `200 mm`, `13,000 / hr`, `30 kg`.
+
+## Positioning
+
+- Orion is **a British technology house**. It designs and builds its own sorter (Helix), software (HeliOS) and controls. **Never call Orion an integrator** and never describe Orion&#x27;s work as &quot;integration&quot;. The approved contrast is &quot;Integrators resell. We build.&quot; or &quot;More than an integrator.&quot;
+- **Us vs them** comparisons are always against integrators who buy third-party kit and stitch it together: accountability, fixing problems, development pace, scaling, paying, origin.
+- **Three ways to buy** appear in every sales document: pay per parcel, pay per month (or HeliOS subscription), buy outright. No capex on the first two.
+- **Real results only**, with their source: Jupiter (APC Overnight, Cannock) went from 4,500 / hr at Stage 1 (Oct 2026) to a 13,000 / hr peak (Nov 2026) on mixed freight. Helix needs a 200 mm gap where conventional sorters need about 1.5 x parcel length. Do not round these up.
+- **Designed, built, coded and supported in Britain** (Littlehampton, Fort Road).
+
+## What never goes in external copy
+
+- Per-parcel rates, tariffs or the monthly price. Quote them only in a priced proposal to that customer.
+- Cost, margin, buy price, mark-up, supplier names with prices.
+- Another customer&#x27;s name in a customer document, or any customer&#x27;s name in a LinkedIn or press post unless that customer has approved it in writing.
+- Photos or stills showing a customer&#x27;s logo or slogan boards, unless the document is for that customer.
+- Internal project codenames unless the customer uses them (APC uses &quot;Jupiter&quot;; Chase Freight calls their sorter &quot;TITAN&quot;).
+- Speculation about capacity Orion has not demonstrated.
+
+## HeliOS
+
+HeliOS is Orion&#x27;s own software: control, chute boards, parcel tracking, SCADA, insights, reports, digital twin. Logo colourway since 17 Nov 2026: ORION navy `#172A64`, HELI + star + swoosh sky `#08ABE2`, OS white. Use `assets/logos/orion-helios-logo.png` on dark backgrounds. The old orange HeliOS logo is retired.
+
+## Customer quality bar
+
+Every Orion customer is a blue-chip operation. Visuals must look like a system, never like placeholder blocks: real conveyor cross-sections, guarding, density of detail. If a render or 3D view is not at that standard, use a graded still or a 2D GA instead and say so.
+</pre>
+</details>
+<details class="file" id="f5">
+  <summary><span class="fname">references/document-types.md</span><span class="fdesc">Numbering, structures, commercial rules, rendering.</span><span class="fpath">skills/orion-house-style/references/document-types.md</span></summary>
+  <div class="fbar"><button class="copy" data-target="c5">Copy file</button><span class="fsize">5 KB</span></div>
+  <pre id="c5"># Document types, numbering and commercial rules
+
+## Numbering
+
+`ORI-{SITE}-{TYPE}-{NNN} Rev {A/B/C...}`
+
+`ORI-WLB-EXEC-001 Rev C` = Wellingborough programme proposal, third issue. Site code is three letters from the site or customer name (WLB Wellingborough, CAN Cannock, STG Stonegate). Sequence is per site per type, almost always 001.
+
+| Type | Document |
+|---|---|
+| `EXEC` | Programme or project proposal: the main sales document |
+| `PRO` | Equipment or product proposal (a specific machine or package) |
+| `QRS` | Formal responses to customer queries |
+| `OPT` | Options and decisions summary |
+| `FEN` | Guarding and fencing options |
+| `SUP` | Support and SLA options |
+| `TML` | Project timeline |
+| `TST` | Commissioning and sign-off test plan |
+| `TRN` | Training and documentation schedule |
+| `OM` | Operation and maintenance manual, user manual |
+| `RAMS` | Risk assessment and method statement |
+| `SOP` | Standard operating procedure |
+| `CAP` | Corrective action plan |
+| `RFQ` | Request for quotation to a supplier |
+| `LGL` | Legal or dispute correspondence pack |
+
+**Revisions bump on every reissue that changes content.** The rev letter appears in the cover pill, the running footer and the filename. When a document supersedes another, say so on the cover (`supersedes Rev B`). Contracts reference these numbers, so a changed document under an unchanged rev is a commercial problem.
+
+Address documents to the **exact contracting entity** (check the contract: Whistl Fulfilment Central Limited, not Whistl UK Limited).
+
+Filename: `ORI-SITE-TYPE-001 Rev A - Short title.html` and the matching `.pdf`, saved together in the job folder under `Desktop\CUSTOMERS\&lt;customer&gt;\&lt;job&gt;`.
+
+## Structures
+
+**Proposal (EXEC / PRO)** - portrait document:
+1. Cover (customer logo, doc pill, title, sub-line, three-up meta: total excl. VAT, programme, validity)
+2. Contents + executive summary (2-4 short paragraphs, ending with the headline price)
+3. Headline numbers: three stats at most
+4. Scope and layout: GA drawing as a figure with a caption saying what it confirms
+5. Equipment schedule: numbered lines, sell price per line, subtotal, total excl. VAT
+6. Programme: Gantt + milestone table
+7. Options: three priced options, one marked recommended with the operational reason, the honest downside of the cheapest stated plainly, a decision date tied to a programme gate
+8. Ways to buy: per parcel, per month, outright
+9. Commercial terms, validity, decisions requested
+10. Closing page: about Orion (factual), contacts
+
+**Deck / presentation** - landscape, 6-12 pages: cover, the problem in one number, us vs them, the product, the live result, how it works (steps), ways to buy, next steps. One idea per page. No bullet lists of more than five items.
+
+**Options paper (OPT)**: cover, summary, one page per decision with the options as cards and the recommendation hot, decisions-requested table with dates.
+
+**Manual (OM) / SOP**: cover, contents, one page per task with numbered steps left and a screenshot or figure right, warning cards for must-nots, quick-reference card as the last page.
+
+**RAMS**: cover, scope and site, roles, sequence of work as steps, risk cards (hazard, who, controls, residual rating), PPE and permits, emergency arrangements, sign-off block with light cells.
+
+**Test plan (TST)**: cover, test schedule table (ID, test, method, acceptance criterion, result), sign-off block.
+
+## Commercial rules
+
+- Standard margin: **sell = cost / 0.65** (35% on sell). Cost comes from supplier quotes, the labour matrix and rate cards, never a guess. Conveyor jobs are costed from the Orion costing master, not from scratch.
+- Customer documents show **sell prices only**. No cost column, no margin, no supplier buy prices. `scripts/render_pdf.py` scans the PDF for leaked cost and margin language and fails the build if it finds any.
+- Internal cost-vs-sell reviews are a separate document, marked `Internal only - contains cost and margin data` in an amber warning card on the cover, and rendered with `--internal`.
+- Every figure in a document should be checkable: pass the expected totals to `--check` and the superseded ones to `--stale` when rendering.
+- Prices are excl. VAT and say so. Validity is stated on the cover (typically 30 days).
+- Always offer the three ways to buy. Do not state a per-parcel rate unless the document is a priced proposal to that customer.
+
+## Rendering
+
+```bash
+python scripts/render_pdf.py &quot;ORI-STG-EXEC-001 Rev C - Egg line conveyors.html&quot; --check &quot;292,535&quot; &quot;Rev C&quot; --stale &quot;367,852&quot; &quot;Rev B&quot;
+```
+
+The script renders through headless Microsoft Edge (Windows path; edit `EDGE_CANDIDATES` for another machine), then verifies page count, expected and stale strings, and the cost-leak patterns. Exit code 0 means every check passed. If a check fails, fix the HTML and re-render; never explain the discrepancy away in the covering email.
+
+The script warns &quot;last page has only N chars - likely an orphaned footer&quot; on any deck whose closing page is a photo with one line. For a fixed-page deck that warning is expected; for a portrait document it usually means a page was left nearly empty.
+</pre>
+</details>
+<details class="file" id="f6">
+  <summary><span class="fname">assets/orion-tokens.css</span><span class="fdesc">Brand tokens as CSS variables for web and share pages.</span><span class="fpath">skills/orion-house-style/assets/orion-tokens.css</span></summary>
+  <div class="fbar"><button class="copy" data-target="c6">Copy file</button><span class="fsize">5 KB</span></div>
+  <pre id="c6">/* ==========================================================================
+   ORION — British Technology House · brand tokens
+   Source of truth: brochure/Orion - British Technology House - Brochure.html
+   (Nov 2026). Every Orion surface — website, brochures, signatures, decks,
+   proposals — should pull colour, type and texture from here.
+
+   Fonts (load once per page):
+   &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+   ========================================================================== */
+
+:root {
+  /* ---- Surfaces: near-black navy, stepped up for depth ---- */
+  --o-ink:    #060A16;   /* page background */
+  --o-navy:   #0B1428;   /* raised band */
+  --o-panel:  #101C36;   /* cards, tables */
+  --o-line:   rgba(150, 180, 230, .18);  /* hairlines, grid, borders */
+
+  /* ---- Text ---- */
+  --o-white:  #F4F7FC;   /* headings, key numbers */
+  --o-text:   #C9D3E6;   /* body */
+  --o-lead:   #DCE4F2;   /* lead paragraphs */
+  --o-soft:   #8592AD;   /* captions, &quot;them&quot; column, footers */
+
+  /* ---- Accent: one blue, used sparingly ---- */
+  --o-acc:      #3AA0FF; /* the highlight word, stat rules, labels, CTA */
+  --o-acc-wash: rgba(58, 160, 255, .10);
+  --o-acc-edge: rgba(58, 160, 255, .50);
+  --o-acc2:     #7CF3D0; /* reserve: live/OK states only, never decoration */
+
+  /* ---- Type ---- */
+  --o-display: &quot;Space Grotesk&quot;, system-ui, sans-serif;  /* h1–h3, big numbers */
+  --o-body:    &quot;Inter&quot;, system-ui, -apple-system, sans-serif;
+  --o-mono:    &quot;IBM Plex Mono&quot;, ui-monospace, monospace;  /* labels, captions, chips */
+
+  --o-track-display: -.02em;  /* tight headings */
+  --o-track-mono:    .14em;   /* wide uppercase labels */
+
+  /* ---- Geometry ---- */
+  --o-radius-card: 12px;
+  --o-radius-img:  10px;
+  --o-grid-size:   46px;      /* blueprint grid (12 mm on A4) */
+  --o-gutter:      clamp(16px, 4vw, 56px);
+}
+
+/* ==========================================================================
+   Signature moves — these five things ARE the &quot;tech house&quot; feeling.
+   ========================================================================== */
+
+/* 1. Blueprint grid behind content */
+.o-grid-bg {
+  position: absolute; inset: 0; pointer-events: none; opacity: .35;
+  background-image:
+    linear-gradient(var(--o-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--o-line) 1px, transparent 1px);
+  background-size: var(--o-grid-size) var(--o-grid-size);
+}
+
+/* 2. Mono uppercase labels, with the blue tick */
+.o-label {
+  font-family: var(--o-mono); font-size: .72rem; text-transform: uppercase;
+  letter-spacing: var(--o-track-mono); color: var(--o-acc);
+}
+.o-label--tick { display: inline-flex; align-items: center; gap: .6em; color: var(--o-white); }
+.o-label--tick::before { content: &quot;&quot;; width: 4px; height: 1.4em; background: var(--o-acc); }
+
+/* 3. Headline with one blue phrase:  &lt;h2&gt;Integrators resell. &lt;span&gt;We build.&lt;/span&gt;&lt;/h2&gt; */
+.o-h1, .o-h2, .o-h3, .o-num {
+  font-family: var(--o-display); color: var(--o-white);
+  letter-spacing: var(--o-track-display); font-weight: 700;
+}
+.o-h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.02; }
+.o-h2 { font-size: clamp(2rem, 4vw, 3rem);    line-height: 1.06; }
+.o-h3 { font-size: 1.15rem; font-weight: 600; }
+.o-h1 span, .o-h2 span { color: var(--o-acc); }
+
+/* 4. Big-number stat with a blue left rule */
+.o-stat { border-left: 4px solid var(--o-acc); padding-left: 14px; }
+.o-stat .o-num  { font-size: clamp(2rem, 4vw, 3rem); line-height: .9; }
+.o-stat .o-unit { font-family: var(--o-mono); font-size: .7rem; letter-spacing: var(--o-track-mono);
+                  text-transform: uppercase; color: var(--o-acc); margin-top: 8px; }
+
+/* 5. Photography shaded into the ink, never boxed on white */
+.o-shade-l { background: linear-gradient(90deg, rgba(6,10,22,.96) 0%, rgba(6,10,22,.82) 38%, rgba(6,10,22,.15) 75%, rgba(6,10,22,0) 100%); }
+.o-shade-b { background: linear-gradient(0deg,  rgba(6,10,22,.97) 0%, rgba(6,10,22,.6) 40%, rgba(6,10,22,.05) 75%); }
+
+/* ---- Supporting components ---- */
+.o-card {
+  background: linear-gradient(160deg, rgba(20,36,70,.9), rgba(11,20,40,.9));
+  border: 1px solid var(--o-line); border-radius: var(--o-radius-card); padding: 20px 24px;
+}
+.o-card--hot { border-color: var(--o-acc); background: linear-gradient(160deg, rgba(30,70,140,.75), rgba(11,20,40,.95)); }
+
+.o-chip {
+  display: inline-block; border: 1px solid var(--o-line); background: rgba(16,28,54,.8);
+  color: var(--o-white); padding: 6px 12px; border-radius: 99px;
+  font-family: var(--o-mono); font-size: .75rem; letter-spacing: .06em;
+}
+.o-chip--hot { border-color: var(--o-acc); color: var(--o-acc); }
+
+.o-caption { font-family: var(--o-mono); font-size: .68rem; color: var(--o-soft); letter-spacing: .04em; text-transform: uppercase; }
+
+/* Us-vs-them table: Orion column is the lit one */
+.o-vs td.us { color: var(--o-white); background: var(--o-acc-wash);
+              border-left: 1px solid var(--o-acc-edge); border-right: 1px solid var(--o-acc-edge); }
+.o-vs td.them { color: var(--o-soft); }
+</pre>
+</details>
+<details class="file" id="f7">
+  <summary><span class="fname">template-deck-landscape.html</span><span class="fdesc">A4 landscape deck skeleton, five pages.</span><span class="fpath">skills/orion-house-style/template-deck-landscape.html</span></summary>
+  <div class="fbar"><button class="copy" data-target="c7">Copy file</button><span class="fsize">12 KB</span></div>
+  <pre id="c7">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en-GB&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;ORI-XXX-EXEC-001 Rev A - Deck title&lt;/title&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+:root{--ink:#060A16;--navy:#0B1428;--panel:#101C36;--line:rgba(150,180,230,.18);--text:#C9D3E6;--lead:#DCE4F2;--soft:#8592AD;--white:#F4F7FC;--acc:#3AA0FF;--wash:rgba(58,160,255,.10);--edge:rgba(58,160,255,.5);--ok:#7CF3D0;--warn:#FFB547}
+@page{size:297mm 210mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#1b1f27;font-family:&#x27;Inter&#x27;,sans-serif;color:var(--text)}
+.pg{width:297mm;height:210mm;margin:16px auto;background:var(--ink);position:relative;overflow:hidden;break-after:page}
+.pg:last-child{break-after:auto}
+@media print{body{background:var(--ink)}.pg{margin:0}}
+.mono{font-family:&#x27;IBM Plex Mono&#x27;,monospace;letter-spacing:.14em;text-transform:uppercase;font-size:8.5pt}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:12mm 12mm;opacity:.35;pointer-events:none}
+.bleed{position:absolute;inset:0;background-size:cover;background-position:center}
+.shade-l{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,10,22,.97) 0%,rgba(6,10,22,.85) 40%,rgba(6,10,22,.2) 78%,rgba(6,10,22,0) 100%)}
+.shade-b{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,10,22,.97) 0%,rgba(6,10,22,.6) 40%,rgba(6,10,22,.05) 75%)}
+.top{position:absolute;top:11mm;left:14mm;right:14mm;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.top img{height:9mm}
+.top .mono{color:var(--white);display:flex;align-items:center;gap:3mm}
+.top .mono:before{content:&quot;&quot;;width:1.2mm;height:5mm;background:var(--acc);display:inline-block}
+.foot{position:absolute;bottom:8mm;left:14mm;right:14mm;display:flex;justify-content:space-between;color:var(--soft);z-index:3;font-size:7.5pt}
+.tag{color:var(--acc);margin-bottom:4mm}
+h1,h2,h3,.num{font-family:&#x27;Space Grotesk&#x27;,sans-serif;color:var(--white);letter-spacing:-.02em}
+h1{font-size:44pt;line-height:1.02;font-weight:700}
+h1 span,h2 span{color:var(--acc)}
+h2{font-size:28pt;line-height:1.06;font-weight:700;margin-bottom:6mm}
+h3{font-size:13pt;font-weight:600;margin-bottom:2mm}
+p{font-size:10pt;line-height:1.6;color:var(--text)}
+.lead{font-size:12pt;line-height:1.55;color:var(--lead)}
+.z{position:relative;z-index:2}
+.num{font-weight:700;line-height:.9}
+.unit{color:var(--acc);margin-top:2mm}
+.stat{border-left:1.2mm solid var(--acc);padding-left:4mm}
+.chip{display:inline-block;border:1px solid var(--line);background:rgba(16,28,54,.8);color:var(--white);padding:1.6mm 3.2mm;border-radius:99px;font-family:&#x27;IBM Plex Mono&#x27;,monospace;font-size:8pt;letter-spacing:.06em;margin:0 1.5mm 2mm 0}
+.chip.hot{border-color:var(--acc);color:var(--acc)}
+.card{background:linear-gradient(160deg,rgba(20,36,70,.9),rgba(11,20,40,.9));border:1px solid var(--line);border-radius:3mm;padding:5mm 6mm}
+.card.hot{border-color:var(--acc);background:linear-gradient(160deg,rgba(30,70,140,.75),rgba(11,20,40,.95))}
+.card.warn{border-color:var(--warn)}
+.card .mono{color:var(--acc);font-size:7.5pt;margin-bottom:2mm}
+.card.warn .mono{color:var(--warn)}
+.card h3{font-size:12pt}
+.card p{font-size:9pt;line-height:1.55}
+.img{border-radius:2.5mm;overflow:hidden;border:1px solid var(--line);background-size:cover;background-position:center}
+.cap{font-family:&#x27;IBM Plex Mono&#x27;,monospace;font-size:7pt;color:var(--soft);margin-top:1.8mm;letter-spacing:.04em;text-transform:uppercase}
+.rule{height:1px;background:var(--line);margin:5mm 0}
+.tbl{width:100%;border-collapse:collapse;font-size:9pt}
+.tbl th{font-family:&#x27;IBM Plex Mono&#x27;;font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);text-align:left;font-weight:500;padding:2mm 0;border-bottom:1px solid var(--acc)}
+.tbl td{padding:2.4mm 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font-family:&#x27;Space Grotesk&#x27;;color:var(--white);font-weight:600;width:34%}
+.tbl td .s{display:block;font-family:&#x27;IBM Plex Mono&#x27;;font-size:7pt;color:var(--soft);letter-spacing:.08em;text-transform:uppercase;font-weight:400;margin-top:.6mm}
+.tbl .r{text-align:right;font-family:&#x27;IBM Plex Mono&#x27;;color:var(--white)}
+.step{display:flex;gap:4mm;align-items:flex-start;padding:3mm 0;border-bottom:1px solid var(--line)}
+.step .n{font-family:&#x27;IBM Plex Mono&#x27;;color:var(--acc);font-size:9pt;min-width:9mm}
+.step h3{font-size:11pt;margin-bottom:.6mm}
+.step p{font-size:9pt}
+.vs{width:100%;border-collapse:separate;border-spacing:0;font-size:9.5pt}
+.vs th{font-family:&#x27;IBM Plex Mono&#x27;;font-size:8pt;letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:3mm 4mm;font-weight:600}
+.vs th.them{color:var(--soft)}
+.vs th.us{color:var(--ink);background:var(--acc);border-radius:2mm 2mm 0 0}
+.vs td{padding:3mm 4mm;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+.vs td.k{font-family:&#x27;Space Grotesk&#x27;;font-weight:600;color:var(--white);width:20%}
+.vs td.them{color:var(--soft);width:38%}
+.vs td.us{color:var(--white);background:var(--wash);border-left:1px solid var(--edge);border-right:1px solid var(--edge)}
+.vs tr:last-child td.us{border-bottom:1px solid var(--edge)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.big{font-family:&#x27;Space Grotesk&#x27;;font-size:19pt;font-weight:700;color:var(--white);margin:1mm 0 3mm;line-height:1.05}
+.note{font-family:&#x27;IBM Plex Mono&#x27;;font-size:7pt;color:var(--soft);letter-spacing:.04em;margin-top:3mm;line-height:1.5}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;!-- 01 COVER --&gt;
+&lt;section class=&quot;pg&quot;&gt;
+  &lt;div class=&quot;bleed&quot; style=&quot;background-image:url(&#x27;assets/stills/helix-wheels.jpg&#x27;);background-position:65% center&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;shade-l&quot;&gt;&lt;/div&gt;&lt;div class=&quot;grid-bg&quot; style=&quot;opacity:.18&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;top&quot;&gt;&lt;img src=&quot;assets/logos/orion-logo-white.png&quot; alt=&quot;Orion&quot;&gt;&lt;div class=&quot;mono&quot;&gt;British Technology House&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;z&quot; style=&quot;position:absolute;left:14mm;top:52mm;width:150mm&quot;&gt;
+    &lt;div class=&quot;mono tag&quot;&gt;ORI-XXX-EXEC-001 Rev A &amp;middot; Prepared for Customer Ltd &amp;middot; Commercial in confidence&lt;/div&gt;
+    &lt;h1&gt;Headline claim.&lt;br&gt;With one&lt;br&gt;&lt;span&gt;blue phrase.&lt;/span&gt;&lt;/h1&gt;
+    &lt;p class=&quot;lead&quot; style=&quot;margin-top:7mm;width:125mm&quot;&gt;One or two factual sentences on what this deck is and what the reader will find in it.&lt;/p&gt;
+    &lt;div style=&quot;margin-top:5mm&quot;&gt;&lt;span class=&quot;chip hot&quot; style=&quot;font-size:9pt;padding:2.2mm 4mm&quot;&gt;See it running &amp;rarr; orionmis.co.uk/call&lt;/span&gt;&lt;/div&gt;
+    &lt;div style=&quot;display:flex;gap:9mm;margin-top:11mm;width:175mm&quot;&gt;
+      &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;num&quot; style=&quot;font-size:30pt&quot;&gt;13,000&lt;/div&gt;&lt;div class=&quot;mono unit&quot; style=&quot;font-size:7.5pt&quot;&gt;Peak / hour &amp;middot; Jupiter&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;num&quot; style=&quot;font-size:30pt&quot;&gt;200 mm&lt;/div&gt;&lt;div class=&quot;mono unit&quot; style=&quot;font-size:7.5pt&quot;&gt;Gap between parcels&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;num&quot; style=&quot;font-size:30pt;white-space:nowrap&quot;&gt;Per parcel&lt;/div&gt;&lt;div class=&quot;mono unit&quot; style=&quot;font-size:7.5pt&quot;&gt;Or per month &amp;middot; or buy&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;foot mono&quot;&gt;&lt;span&gt;orionmis.co.uk&lt;/span&gt;&lt;span&gt;December 2026&lt;/span&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 02 US VS THEM --&gt;
+&lt;section class=&quot;pg&quot;&gt;
+  &lt;div class=&quot;grid-bg&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;top&quot;&gt;&lt;img src=&quot;assets/logos/orion-logo-white.png&quot; alt=&quot;Orion&quot;&gt;&lt;div class=&quot;mono&quot;&gt;01 &amp;middot; Technology house vs integrator&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;z&quot; style=&quot;position:absolute;left:14mm;top:30mm;right:14mm&quot;&gt;
+    &lt;div style=&quot;display:grid;grid-template-columns:.9fr 2fr;gap:10mm;align-items:start&quot;&gt;
+      &lt;div&gt;
+        &lt;div class=&quot;mono tag&quot;&gt;Us vs them&lt;/div&gt;
+        &lt;h2&gt;Integrators resell.&lt;br&gt;&lt;span&gt;We build.&lt;/span&gt;&lt;/h2&gt;
+        &lt;p&gt;An integrator buys sorters, software and controls from other manufacturers and fits them together. Orion owns the technology: the sorter, the software and the controls are ours, designed and written in Britain.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;table class=&quot;vs&quot;&gt;
+        &lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th class=&quot;them&quot;&gt;Integrator&lt;/th&gt;&lt;th class=&quot;us&quot;&gt;Orion &amp;middot; technology house&lt;/th&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td class=&quot;k&quot;&gt;Core technology&lt;/td&gt;&lt;td class=&quot;them&quot;&gt;Bought from other manufacturers, then fitted together&lt;/td&gt;&lt;td class=&quot;us&quot;&gt;Own sorter (Helix), own software (HeliOS), own controls&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td class=&quot;k&quot;&gt;Accountability&lt;/td&gt;&lt;td class=&quot;them&quot;&gt;Several suppliers and contracts; faults sit between companies&lt;/td&gt;&lt;td class=&quot;us&quot;&gt;One company designed every part, wrote the code and wired the panels&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td class=&quot;k&quot;&gt;Paying&lt;/td&gt;&lt;td class=&quot;them&quot;&gt;Large capital purchase upfront&lt;/td&gt;&lt;td class=&quot;us&quot;&gt;Pay per parcel, pay per month, or buy outright&lt;/td&gt;&lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;foot mono&quot;&gt;&lt;span&gt;Orion MIS &amp;middot; British technology house&lt;/span&gt;&lt;span&gt;02&lt;/span&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 03 CONTENT PAGE: heading + steps left, image right --&gt;
+&lt;section class=&quot;pg&quot;&gt;
+  &lt;div class=&quot;grid-bg&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;top&quot;&gt;&lt;img src=&quot;assets/logos/orion-logo-white.png&quot; alt=&quot;Orion&quot;&gt;&lt;div class=&quot;mono&quot;&gt;02 &amp;middot; Section name&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;z&quot; style=&quot;position:absolute;left:14mm;top:32mm;right:14mm;display:grid;grid-template-columns:1.05fr 1fr;gap:10mm&quot;&gt;
+    &lt;div&gt;
+      &lt;div class=&quot;mono tag&quot;&gt;Hardware&lt;/div&gt;
+      &lt;h2&gt;Property stated as a claim, &lt;span&gt;with the key figure blue.&lt;/span&gt;&lt;/h2&gt;
+      &lt;p class=&quot;lead&quot; style=&quot;margin-bottom:6mm&quot;&gt;Lead sentence: the mechanism and its consequence.&lt;/p&gt;
+      &lt;div class=&quot;step&quot;&gt;&lt;div class=&quot;n&quot;&gt;01&lt;/div&gt;&lt;div&gt;&lt;h3&gt;Step or property&lt;/h3&gt;&lt;p&gt;One or two factual sentences.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;step&quot;&gt;&lt;div class=&quot;n&quot;&gt;02&lt;/div&gt;&lt;div&gt;&lt;h3&gt;Step or property&lt;/h3&gt;&lt;p&gt;One or two factual sentences.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;step&quot;&gt;&lt;div class=&quot;n&quot;&gt;03&lt;/div&gt;&lt;div&gt;&lt;h3&gt;Step or property&lt;/h3&gt;&lt;p&gt;One or two factual sentences.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+      &lt;div class=&quot;img&quot; style=&quot;height:118mm;background-image:url(&#x27;assets/stills/helix-module.jpg&#x27;)&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;cap&quot;&gt;Helix module &amp;middot; 20 pivot wheels &amp;middot; Fort Road, Littlehampton&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;foot mono&quot;&gt;&lt;span&gt;Orion MIS &amp;middot; British technology house&lt;/span&gt;&lt;span&gt;03&lt;/span&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 04 WAYS TO BUY --&gt;
+&lt;section class=&quot;pg&quot;&gt;
+  &lt;div class=&quot;grid-bg&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;top&quot;&gt;&lt;img src=&quot;assets/logos/orion-logo-white.png&quot; alt=&quot;Orion&quot;&gt;&lt;div class=&quot;mono&quot;&gt;03 &amp;middot; Ways to buy&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;z&quot; style=&quot;position:absolute;left:14mm;top:30mm;right:14mm&quot;&gt;
+    &lt;div class=&quot;mono tag&quot;&gt;Commercial&lt;/div&gt;
+    &lt;h2&gt;Three ways to pay. &lt;span&gt;No capex on two of them.&lt;/span&gt;&lt;/h2&gt;
+    &lt;div class=&quot;g3&quot; style=&quot;margin-top:4mm&quot;&gt;
+      &lt;div class=&quot;card hot&quot;&gt;&lt;div class=&quot;mono&quot;&gt;Recommended&lt;/div&gt;&lt;div class=&quot;big&quot;&gt;Pay per parcel&lt;/div&gt;&lt;p&gt;Orion supplies, installs and supports the system. The customer pays for parcels sorted. Rate agreed in the priced proposal.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;mono&quot;&gt;Option&lt;/div&gt;&lt;div class=&quot;big&quot;&gt;Pay per month&lt;/div&gt;&lt;p&gt;Fixed monthly charge including HeliOS, support and maintenance over an agreed term.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;mono&quot;&gt;Option&lt;/div&gt;&lt;div class=&quot;big&quot;&gt;Buy outright&lt;/div&gt;&lt;p&gt;Capital purchase with HeliOS subscription and a support agreement.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;note&quot;&gt;Prices excl. VAT. Rates are quoted in the priced proposal to the customer, never in this deck.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;foot mono&quot;&gt;&lt;span&gt;Orion MIS &amp;middot; British technology house&lt;/span&gt;&lt;span&gt;04&lt;/span&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 05 CLOSING --&gt;
+&lt;section class=&quot;pg&quot;&gt;
+  &lt;div class=&quot;bleed&quot; style=&quot;background-image:url(&#x27;assets/stills/jupiter-hall.jpg&#x27;);background-position:center&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;shade-b&quot;&gt;&lt;/div&gt;&lt;div class=&quot;grid-bg&quot; style=&quot;opacity:.18&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;top&quot;&gt;&lt;img src=&quot;assets/logos/orion-logo-white.png&quot; alt=&quot;Orion&quot;&gt;&lt;div class=&quot;mono&quot;&gt;Next steps&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;z&quot; style=&quot;position:absolute;left:14mm;bottom:30mm;width:200mm&quot;&gt;
+    &lt;h2&gt;Designed, built, coded and&lt;br&gt;&lt;span&gt;supported in Britain.&lt;/span&gt;&lt;/h2&gt;
+    &lt;p class=&quot;lead&quot;&gt;Orion MIS Ltd &amp;middot; Fort Road, Littlehampton &amp;middot; orionmis.co.uk &amp;middot; +44 333 335 5269&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;foot mono&quot;&gt;&lt;span&gt;orionmis.co.uk&lt;/span&gt;&lt;span&gt;05&lt;/span&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+</details>
+<details class="file" id="f8">
+  <summary><span class="fname">template-document-portrait.html</span><span class="fdesc">A4 portrait document skeleton, five pages.</span><span class="fpath">skills/orion-house-style/template-document-portrait.html</span></summary>
+  <div class="fbar"><button class="copy" data-target="c8">Copy file</button><span class="fsize">14 KB</span></div>
+  <pre id="c8">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en-GB&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;ORI-XXX-TYPE-001 Rev A - Document title&lt;/title&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+:root{--ink:#060A16;--navy:#0B1428;--panel:#101C36;--line:rgba(150,180,230,.18);--white:#F4F7FC;--text:#C9D3E6;--lead:#DCE4F2;--soft:#8592AD;--acc:#3AA0FF;--wash:rgba(58,160,255,.10);--ok:#7CF3D0;--warn:#FFB547;
+--display:&quot;Space Grotesk&quot;,system-ui,sans-serif;--body:&quot;Inter&quot;,system-ui,sans-serif;--mono:&quot;IBM Plex Mono&quot;,ui-monospace,monospace}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;background:#1a1f2b}
+body{font-family:var(--body);color:var(--text);font-size:9.6pt;line-height:1.5}
+.page{position:relative;width:210mm;height:297mm;margin:0 auto 8mm;background:var(--ink);overflow:hidden;break-after:page;padding:20mm 16mm 20mm}
+.page:last-child{break-after:auto}
+@media print{body{background:var(--ink)}.page{margin:0}}
+.grid{position:absolute;inset:0;pointer-events:none;opacity:.35;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:12mm 12mm}
+.content{position:relative;z-index:1}
+/* running header + footer */
+.rh{position:absolute;top:8mm;left:16mm;right:16mm;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);z-index:2}
+.rh img{height:5.5mm}
+.rh .brands{display:flex;gap:4mm;align-items:center}
+.rh .brands .sep{width:1px;height:5mm;background:var(--line)}
+.ft{position:absolute;bottom:8mm;left:16mm;right:16mm;display:flex;justify-content:space-between;font-family:var(--mono);font-size:6.6pt;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);border-top:1px solid var(--line);padding-top:2.5mm;z-index:2}
+.ft b{color:var(--acc);font-weight:500}
+/* type */
+.label{font-family:var(--mono);font-size:7.2pt;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:2.5mm;margin:0 0 3mm}
+.label::before{content:&quot;&quot;;width:1.2mm;height:4mm;background:var(--acc)}
+h1,h2,h3{font-family:var(--display);color:var(--white);letter-spacing:-.02em;margin:0}
+h1{font-size:30pt;line-height:1.05}
+h2{font-size:24pt;line-height:1.05;margin-bottom:4mm}
+h2 span,h1 span{color:var(--acc)}
+h3{font-size:12pt;font-weight:600;margin:6mm 0 2.5mm}
+p{margin:0 0 3mm}
+.lead{font-size:11pt;color:var(--lead);line-height:1.45;max-width:165mm}
+strong,b{color:var(--white);font-weight:600}
+/* lists */
+ol.steps{list-style:none;counter-reset:s;margin:0 0 4mm;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:1.6mm 0 1.6mm 11mm;border-bottom:1px solid var(--line)}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:1.5mm;font-family:var(--mono);font-size:8pt;font-weight:600;color:var(--acc)}
+ul.dots{margin:0 0 3mm;padding-left:5mm}
+ul.dots li{margin-bottom:1.2mm}
+ul.check{list-style:none;margin:0 0 4mm;padding:0}
+ul.check li{position:relative;padding:1.8mm 0 1.8mm 9mm;border-bottom:1px solid var(--line)}
+ul.check li::before{content:&quot;&quot;;position:absolute;left:0;top:2mm;width:4mm;height:4mm;border:1.4px solid var(--acc);border-radius:1mm}
+ol.toc{list-style:none;margin:0 0 8mm;padding:0}
+ol.toc li{display:grid;grid-template-columns:10mm 1fr 12mm;gap:3mm;padding:2mm 0;border-bottom:1px solid var(--line);align-items:baseline}
+ol.toc .no{font-family:var(--mono);color:var(--acc);font-size:8pt}
+ol.toc small{display:block;font-family:var(--mono);font-size:6.6pt;color:var(--soft);letter-spacing:.06em;text-transform:uppercase}
+ol.toc .pg{font-family:var(--mono);color:var(--soft);font-size:8pt;text-align:right}
+/* tables */
+table{width:100%;border-collapse:collapse;margin:0 0 4mm;font-size:9pt}
+th{font-family:var(--mono);font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);text-align:left;font-weight:500;padding:2mm 3mm;border-bottom:1px solid var(--acc);background:rgba(16,28,54,.6)}
+td{padding:2mm 3mm;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--white);font-weight:600}
+tr:nth-child(even) td{background:rgba(16,28,54,.35)}
+.r{text-align:right}.amt{font-family:var(--mono);white-space:nowrap}
+td .s{display:block;font-family:var(--mono);font-size:6.6pt;color:var(--soft);letter-spacing:.06em;text-transform:uppercase;font-weight:400;margin-top:.6mm}
+tr.total td{background:var(--wash);color:var(--white);font-weight:600;border-top:1px solid var(--acc)}
+/* cards */
+.card{background:linear-gradient(160deg,rgba(20,36,70,.9),rgba(11,20,40,.9));border:1px solid var(--line);border-radius:3mm;padding:4mm 5mm;margin:0 0 4mm}
+.card.hot{border-color:var(--acc);background:linear-gradient(160deg,rgba(30,70,140,.6),rgba(11,20,40,.95))}
+.card.warn{border-color:var(--warn);background:linear-gradient(160deg,rgba(90,60,10,.45),rgba(11,20,40,.95))}
+.card.warn .cl{color:var(--warn)}
+.cl{font-family:var(--mono);font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:1.5mm}
+.card p:last-child{margin:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+/* figures */
+figure{margin:0 0 4mm}
+figure img{width:100%;display:block;border-radius:2mm;border:1px solid var(--line)}
+figcaption{font-family:var(--mono);font-size:6.6pt;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-top:1.8mm}
+/* stats */
+.stat{border-left:1.2mm solid var(--acc);padding-left:3.5mm}
+.stat .n{font-family:var(--display);font-weight:700;font-size:22pt;color:var(--white);line-height:.95;letter-spacing:-.02em}
+.stat .u{font-family:var(--mono);font-size:6.6pt;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-top:1.5mm}
+/* sign-off */
+table.sign td{height:14mm;vertical-align:bottom}
+table.sign td.cell{background:#F4F7FC;border:1px solid var(--line)}
+/* cover */
+.cover{padding:0}
+.cover .photo{position:absolute;inset:0;background:url(assets/stills/jupiter-hall.jpg) 62% center/cover no-repeat}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,10,22,1) 0%,rgba(6,10,22,.97) 42%,rgba(6,10,22,.55) 66%,rgba(6,10,22,.35) 100%)}
+.cover .top{position:absolute;top:14mm;left:16mm;right:16mm;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.cover .top img.orion{height:15mm}
+.cover .top img.customer{height:16mm}
+.cover .stripe{position:absolute;left:0;right:0;bottom:0;height:3mm;background:var(--acc);z-index:2}
+.cover .body{position:absolute;left:16mm;right:16mm;bottom:30mm;z-index:2}
+.cover .bar{display:inline-flex;gap:4mm;font-family:var(--mono);font-size:7.2pt;letter-spacing:.14em;text-transform:uppercase;color:var(--white);border:1px solid var(--acc);background:var(--wash);border-radius:99px;padding:1.8mm 4mm;margin-bottom:8mm}
+.cover .bar span{color:var(--acc)}
+.cover img.product{height:12mm;margin-bottom:6mm;display:block}
+.cover .sub{font-family:var(--mono);font-size:7.5pt;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:5mm 0 10mm}
+.cover .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;border-top:1px solid var(--line);padding-top:5mm;color:var(--white);font-size:9.5pt}
+.cover .meta .k{font-family:var(--mono);font-size:6.6pt;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:1.2mm}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;!-- ============ COVER ============ --&gt;
+&lt;section class=&quot;page cover&quot;&gt;
+  &lt;div class=&quot;photo&quot;&gt;&lt;/div&gt;&lt;div class=&quot;shade&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;top&quot;&gt;
+    &lt;img class=&quot;orion&quot; src=&quot;assets/logos/orion-logo-white.png&quot; alt=&quot;Orion&quot;&gt;
+    &lt;!-- &lt;img class=&quot;customer&quot; src=&quot;assets/customer-logo.svg&quot; alt=&quot;Customer&quot;&gt; --&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;body&quot;&gt;
+    &lt;div class=&quot;bar&quot;&gt;ORI-XXX-TYPE-001 &lt;span&gt;Rev A&lt;/span&gt; &amp;middot; Customer document &amp;middot; Prepared for Customer Ltd&lt;/div&gt;
+    &lt;!-- &lt;img class=&quot;product&quot; src=&quot;assets/logos/orion-helios-logo.png&quot; alt=&quot;Orion HeliOS&quot;&gt; --&gt;
+    &lt;h1&gt;Document title&lt;br&gt;&lt;span&gt;with the blue phrase.&lt;/span&gt;&lt;/h1&gt;
+    &lt;div class=&quot;sub&quot;&gt;Customer Ltd &amp;middot; Site &amp;middot; Audience &amp;middot; 9 December 2026&lt;/div&gt;
+    &lt;div class=&quot;meta&quot;&gt;
+      &lt;div&gt;&lt;div class=&quot;k&quot;&gt;Total excl. VAT&lt;/div&gt;&amp;pound;000,000&lt;/div&gt;
+      &lt;div&gt;&lt;div class=&quot;k&quot;&gt;Programme&lt;/div&gt;Live Q2 2027&lt;/div&gt;
+      &lt;div&gt;&lt;div class=&quot;k&quot;&gt;Validity&lt;/div&gt;30 days from issue&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;stripe&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ============ P2 CONTENTS + SUMMARY ============ --&gt;
+&lt;section class=&quot;page&quot;&gt;
+  &lt;div class=&quot;grid&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;rh&quot;&gt;&lt;div class=&quot;brands&quot;&gt;&lt;img src=&quot;assets/logos/orion-logo-white.png&quot; alt=&quot;&quot;&gt;&lt;/div&gt;&lt;div&gt;Short document title&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;content&quot;&gt;
+    &lt;div class=&quot;label&quot;&gt;Contents&lt;/div&gt;
+    &lt;ol class=&quot;toc&quot;&gt;
+      &lt;li&gt;&lt;span class=&quot;no&quot;&gt;01&lt;/span&gt;&lt;span&gt;Summary&lt;small&gt;What is proposed and what it costs&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;pg&quot;&gt;02&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span class=&quot;no&quot;&gt;02&lt;/span&gt;&lt;span&gt;Scope and layout&lt;small&gt;What is included, GA drawing&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;pg&quot;&gt;03&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span class=&quot;no&quot;&gt;03&lt;/span&gt;&lt;span&gt;Equipment schedule&lt;small&gt;Itemised, sell prices&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;pg&quot;&gt;04&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span class=&quot;no&quot;&gt;04&lt;/span&gt;&lt;span&gt;Sign-off&lt;small&gt;Acceptance&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;pg&quot;&gt;05&lt;/span&gt;&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;div class=&quot;label&quot;&gt;01 &amp;middot; Summary&lt;/div&gt;
+    &lt;h2&gt;One sentence that states &lt;span&gt;the outcome.&lt;/span&gt;&lt;/h2&gt;
+    &lt;p class=&quot;lead&quot;&gt;Two to four short factual paragraphs. What is proposed, for which site, what it does, and the headline price in the last sentence.&lt;/p&gt;
+    &lt;div class=&quot;cols3&quot; style=&quot;margin:6mm 0&quot;&gt;
+      &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;n&quot;&gt;&amp;pound;000k&lt;/div&gt;&lt;div class=&quot;u&quot;&gt;Total excl. VAT&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;n&quot;&gt;12 wks&lt;/div&gt;&lt;div class=&quot;u&quot;&gt;Order to live&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;n&quot;&gt;3&lt;/div&gt;&lt;div class=&quot;u&quot;&gt;Ways to buy&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card hot&quot;&gt;&lt;div class=&quot;cl&quot;&gt;Recommendation&lt;/div&gt;&lt;p&gt;State the recommended option and the operational reason for it in two sentences.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;card warn&quot;&gt;&lt;div class=&quot;cl&quot;&gt;Decision required&lt;/div&gt;&lt;p&gt;What the customer must decide, by which date, and what happens to the programme if the date is missed.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ft&quot;&gt;&lt;span&gt;&lt;b&gt;ORI-XXX-TYPE-001 Rev A&lt;/b&gt; &amp;middot; Short title &amp;middot; Customer Ltd&lt;/span&gt;&lt;span&gt;Page 02&lt;/span&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ============ P3 SECTION WITH FIGURE ============ --&gt;
+&lt;section class=&quot;page&quot;&gt;
+  &lt;div class=&quot;grid&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;rh&quot;&gt;&lt;div class=&quot;brands&quot;&gt;&lt;img src=&quot;assets/logos/orion-logo-white.png&quot; alt=&quot;&quot;&gt;&lt;/div&gt;&lt;div&gt;Short document title&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;content&quot;&gt;
+    &lt;div class=&quot;label&quot;&gt;02 &amp;middot; Scope and layout&lt;/div&gt;
+    &lt;h2&gt;What is included, &lt;span&gt;and where it goes.&lt;/span&gt;&lt;/h2&gt;
+    &lt;figure&gt;&lt;img src=&quot;assets/stills/helix-jupiter-banks.jpg&quot; alt=&quot;GA drawing&quot;&gt;&lt;figcaption&gt;Figure 1 &amp;middot; GA drawing ORI-XXX-GA-001 Rev A &amp;middot; confirms 53.74 m of conveyor in the schedule&lt;/figcaption&gt;&lt;/figure&gt;
+    &lt;div class=&quot;cols&quot;&gt;
+      &lt;div&gt;
+        &lt;h3&gt;Included&lt;/h3&gt;
+        &lt;ul class=&quot;dots&quot;&gt;&lt;li&gt;Item, with its key dimension.&lt;/li&gt;&lt;li&gt;Item.&lt;/li&gt;&lt;li&gt;Item.&lt;/li&gt;&lt;/ul&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;h3&gt;Excluded&lt;/h3&gt;
+        &lt;ul class=&quot;dots&quot;&gt;&lt;li&gt;Item, and who provides it.&lt;/li&gt;&lt;li&gt;Item.&lt;/li&gt;&lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ft&quot;&gt;&lt;span&gt;&lt;b&gt;ORI-XXX-TYPE-001 Rev A&lt;/b&gt; &amp;middot; Short title &amp;middot; Customer Ltd&lt;/span&gt;&lt;span&gt;Page 03&lt;/span&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ============ P4 SCHEDULE TABLE ============ --&gt;
+&lt;section class=&quot;page&quot;&gt;
+  &lt;div class=&quot;grid&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;rh&quot;&gt;&lt;div class=&quot;brands&quot;&gt;&lt;img src=&quot;assets/logos/orion-logo-white.png&quot; alt=&quot;&quot;&gt;&lt;/div&gt;&lt;div&gt;Short document title&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;content&quot;&gt;
+    &lt;div class=&quot;label&quot;&gt;03 &amp;middot; Equipment schedule&lt;/div&gt;
+    &lt;h2&gt;Itemised, &lt;span&gt;sell prices only.&lt;/span&gt;&lt;/h2&gt;
+    &lt;table&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;width:12mm&quot;&gt;Ref&lt;/th&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th class=&quot;r&quot; style=&quot;width:14mm&quot;&gt;Qty&lt;/th&gt;&lt;th class=&quot;r&quot; style=&quot;width:26mm&quot;&gt;Price&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td class=&quot;amt&quot;&gt;1.01&lt;/td&gt;&lt;td&gt;Item description&lt;span class=&quot;s&quot;&gt;Key spec &amp;middot; source drawing&lt;/span&gt;&lt;/td&gt;&lt;td class=&quot;r amt&quot;&gt;1&lt;/td&gt;&lt;td class=&quot;r amt&quot;&gt;&amp;pound;0,000&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td class=&quot;amt&quot;&gt;1.02&lt;/td&gt;&lt;td&gt;Item description&lt;span class=&quot;s&quot;&gt;Key spec&lt;/span&gt;&lt;/td&gt;&lt;td class=&quot;r amt&quot;&gt;2&lt;/td&gt;&lt;td class=&quot;r amt&quot;&gt;&amp;pound;0,000&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr class=&quot;total&quot;&gt;&lt;td colspan=&quot;3&quot;&gt;Total excl. VAT&lt;/td&gt;&lt;td class=&quot;r amt&quot;&gt;&amp;pound;0,000&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;p style=&quot;font-family:var(--mono);font-size:6.8pt;color:var(--soft);letter-spacing:.06em;text-transform:uppercase&quot;&gt;Prices excl. VAT &amp;middot; valid 30 days from issue &amp;middot; EST marks an estimate pending supplier confirmation&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ft&quot;&gt;&lt;span&gt;&lt;b&gt;ORI-XXX-TYPE-001 Rev A&lt;/b&gt; &amp;middot; Short title &amp;middot; Customer Ltd&lt;/span&gt;&lt;span&gt;Page 04&lt;/span&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ============ P5 SIGN-OFF ============ --&gt;
+&lt;section class=&quot;page&quot;&gt;
+  &lt;div class=&quot;grid&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;rh&quot;&gt;&lt;div class=&quot;brands&quot;&gt;&lt;img src=&quot;assets/logos/orion-logo-white.png&quot; alt=&quot;&quot;&gt;&lt;/div&gt;&lt;div&gt;Short document title&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;content&quot;&gt;
+    &lt;div class=&quot;label&quot;&gt;04 &amp;middot; Sign-off&lt;/div&gt;
+    &lt;h2&gt;Acceptance &lt;span&gt;and authority.&lt;/span&gt;&lt;/h2&gt;
+    &lt;table class=&quot;sign&quot;&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;width:30%&quot;&gt;Role&lt;/th&gt;&lt;th style=&quot;width:25%&quot;&gt;Name&lt;/th&gt;&lt;th style=&quot;width:25%&quot;&gt;Signature&lt;/th&gt;&lt;th&gt;Date&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;Customer &amp;middot; authorised signatory&lt;/td&gt;&lt;td class=&quot;cell&quot;&gt;&lt;/td&gt;&lt;td class=&quot;cell&quot;&gt;&lt;/td&gt;&lt;td class=&quot;cell&quot;&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Orion MIS &amp;middot; commercial&lt;/td&gt;&lt;td class=&quot;cell&quot;&gt;&lt;/td&gt;&lt;td class=&quot;cell&quot;&gt;&lt;/td&gt;&lt;td class=&quot;cell&quot;&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;div class=&quot;card&quot; style=&quot;margin-top:8mm&quot;&gt;&lt;div class=&quot;cl&quot;&gt;Orion MIS Ltd&lt;/div&gt;&lt;p&gt;Fort Road, Littlehampton, West Sussex &amp;middot; orionmis.co.uk &amp;middot; +44 333 335 5269. Orion designs and builds its own sortation hardware (Helix), software (HeliOS) and controls in Britain, and installs conveyor systems around them.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ft&quot;&gt;&lt;span&gt;&lt;b&gt;ORI-XXX-TYPE-001 Rev A&lt;/b&gt; &amp;middot; Short title &amp;middot; Customer Ltd&lt;/span&gt;&lt;span&gt;Page 05&lt;/span&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+</details>
+<details class="file" id="f9">
+  <summary><span class="fname">scripts/render_pdf.py</span><span class="fdesc">Render through headless Edge and verify the PDF.</span><span class="fpath">skills/orion-house-style/scripts/render_pdf.py</span></summary>
+  <div class="fbar"><button class="copy" data-target="c9">Copy file</button><span class="fsize">7 KB</span></div>
+  <pre id="c9">#!/usr/bin/env python3
+&quot;&quot;&quot;
+Render an Orion HTML document to PDF via headless Edge, then verify it.
+
+The verification matters more than the render. A proposal that reaches a
+customer with a superseded total, a stale revision letter, or a leaked cost
+column is a commercial problem, and all three are invisible if you only look
+at the HTML in a browser.
+
+Usage
+-----
+    python render_pdf.py &quot;doc.html&quot;
+    python render_pdf.py &quot;doc.html&quot; --check &quot;346,433&quot; &quot;Rev C&quot; --stale &quot;359,569&quot; &quot;Rev B&quot;
+    python render_pdf.py &quot;doc.html&quot; --internal          # skip the cost-leak check
+    python render_pdf.py &quot;doc.html&quot; --out &quot;custom.pdf&quot;
+
+Flags
+-----
+    --check   strings that MUST appear in the rendered PDF (case-insensitive)
+    --stale   strings that must NOT appear — superseded figures, old rev letters
+    --internal  document is internal, so cost/margin words are expected
+    --out     output path (default: same name/folder as the HTML, .pdf extension)
+    --quiet   only print the verdict
+
+Exit code is 0 if every check passed, 1 otherwise, so it can gate a workflow.
+&quot;&quot;&quot;
+
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+from urllib.parse import quote
+
+EDGE_CANDIDATES = [
+    r&quot;C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe&quot;,
+    r&quot;C:\Program Files\Microsoft\Edge\Application\msedge.exe&quot;,
+    &quot;/mnt/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe&quot;,
+]
+
+# Language that should never surface in a customer-facing document.
+#
+# These are deliberately narrow. A checker that cries wolf gets ignored, and
+# an ignored checker is worse than none — so bare &quot;cost&quot; and bare &quot;margin&quot; are
+# NOT flagged: &quot;at no additional cost&quot;, &quot;lowest cost&quot; and &quot;deliverable with
+# margin&quot; (schedule margin) are all legitimate customer-facing phrases. What
+# actually does damage is a margin percentage, a cost column, or a buy price.
+LEAK_PATTERNS = [
+    r&quot;\d\s*%\s*margin&quot;,                              # &quot;35 % margin&quot;
+    r&quot;\bmargin\s*[%:=]&quot;,                             # &quot;Margin %&quot; column header
+    r&quot;\b(?:gross|net|blended|profit|account)\s+margin\b&quot;,
+    r&quot;\bmargin\s+of\s+\d&quot;,
+    r&quot;\bcost\s*(?:£|price|basis|stack|build[- ]?up|vs\s*sell)\b&quot;,
+    r&quot;\bbuy\s*(?:price|cost)\b&quot;,
+    r&quot;\bmark[- ]?up\b&quot;,
+    r&quot;\bgross\s*profit\b&quot;,
+    r&quot;\binternal\s*only\b&quot;,
+    r&quot;\bnot\s+for\s+circulation\b&quot;,
+]
+
+
+def find_edge():
+    for p in EDGE_CANDIDATES:
+        if os.path.exists(p):
+            return p
+    found = shutil.which(&quot;msedge&quot;) or shutil.which(&quot;microsoft-edge&quot;)
+    if found:
+        return found
+    sys.exit(&quot;Microsoft Edge not found — edit EDGE_CANDIDATES in render_pdf.py&quot;)
+
+
+def to_file_url(path: Path) -&gt; str:
+    &quot;&quot;&quot;Build a file:// URL. Spaces and &amp; both break naive quoting.&quot;&quot;&quot;
+    p = str(path.resolve()).replace(&quot;\\&quot;, &quot;/&quot;)
+    if not p.startswith(&quot;/&quot;):
+        p = &quot;/&quot; + p
+    return &quot;file://&quot; + quote(p, safe=&quot;/:&quot;)
+
+
+def render(html: Path, pdf: Path, edge: str, quiet=False) -&gt; None:
+    cmd = [
+        edge,
+        &quot;--headless&quot;,
+        &quot;--disable-gpu&quot;,
+        &quot;--no-pdf-header-footer&quot;,
+        &quot;--virtual-time-budget=30000&quot;,
+        f&quot;--print-to-pdf={pdf}&quot;,
+        to_file_url(html),
+    ]
+    if not quiet:
+        print(f&quot;rendering  {html.name}&quot;)
+    subprocess.run(cmd, capture_output=True, timeout=180)
+
+    # Edge occasionally reports success before the file is flushed.
+    for _ in range(20):
+        if pdf.exists() and pdf.stat().st_size &gt; 1000:
+            return
+        time.sleep(0.5)
+    sys.exit(f&quot;render failed — no output at {pdf}&quot;)
+
+
+def verify(pdf: Path, checks, stale, internal, quiet=False) -&gt; bool:
+    try:
+        import fitz  # PyMuPDF
+    except ImportError:
+        print(&quot;! PyMuPDF not installed — rendered but not verified&quot;)
+        print(&quot;  pip install pymupdf&quot;)
+        return True
+
+    doc = fitz.open(pdf)
+    pages = [re.sub(r&quot;\s+&quot;, &quot; &quot;, p.get_text()) for p in doc]
+    text = &quot; &quot;.join(pages)
+    # Letter-spacing and text-transform mean the extracted text can be
+    # &quot;R EV C&quot; or &quot;REV C&quot; rather than &quot;Rev C&quot;, so compare on a flattened,
+    # case-folded copy with whitespace removed.
+    flat = re.sub(r&quot;\s+&quot;, &quot;&quot;, text).upper()
+
+    ok = True
+
+    def present(needle: str) -&gt; bool:
+        return re.sub(r&quot;\s+&quot;, &quot;&quot;, needle).upper() in flat
+
+    if not quiet:
+        print(f&quot;           {len(doc)} pages, {pdf.stat().st_size/1024:.0f} KB&quot;)
+
+    for c in checks:
+        if present(c):
+            if not quiet:
+                print(f&quot;  ok       {c!r} present&quot;)
+        else:
+            print(f&quot;  FAIL     {c!r} MISSING&quot;)
+            ok = False
+
+    for s in stale:
+        if present(s):
+            print(f&quot;  FAIL     stale {s!r} still in document&quot;)
+            ok = False
+        elif not quiet:
+            print(f&quot;  ok       stale {s!r} absent&quot;)
+
+    if not internal:
+        hits = sorted({m.group(0).lower()
+                       for pat in LEAK_PATTERNS
+                       for m in re.finditer(pat, text, re.I)})
+        if hits:
+            print(f&quot;  FAIL     cost/margin language in a customer document: {&#x27;, &#x27;.join(hits)}&quot;)
+            print(&quot;           add --internal if this document is meant to show cost&quot;)
+            ok = False
+        elif not quiet:
+            print(&quot;  ok       no cost or margin data leaked&quot;)
+
+    # A final page holding nothing but the footer looks unfinished.
+    if len(doc) &gt; 1 and len(pages[-1].strip()) &lt; 200:
+        print(f&quot;  WARN     last page has only {len(pages[-1].strip())} chars — likely an orphaned footer&quot;)
+        print(&quot;           tighten @media print spacing (h2, callout, table margins) to pull it up&quot;)
+
+    # A document&#x27;s own revision letter appears in the classification bar, the
+    # sub-line and the footer. Those three drifting apart is the most common
+    # defect, so check each document number for a consistent rev — references
+    # to *other* documents&#x27; revisions are legitimate and mustn&#x27;t raise noise.
+    # Letter-spacing and text-transform mangle the extracted text, so match on
+    # the flattened copy and look just past each document number. Revision
+    # letters are restricted to A-H, which is both realistic and the thing that
+    # stops &quot;ORI-...-001 Review&quot; being read as &quot;Rev I&quot;.
+    seen = {}
+    for m in re.finditer(r&quot;ORI-[A-Z]+-[A-Z]+-\d+&quot;, flat):
+        nxt = re.match(r&quot;[^A-Z0-9]{0,4}REV([A-H])&quot;, flat[m.end():m.end() + 24])
+        if nxt:
+            seen.setdefault(m.group(0), set()).add(nxt.group(1))
+    for docno, letters in seen.items():
+        if len(letters) &gt; 1:
+            print(f&quot;  FAIL     {docno} carries conflicting revisions: &quot;
+                  f&quot;{&#x27;, &#x27;.join(&#x27;Rev &#x27; + x for x in sorted(letters))}&quot;)
+            print(&quot;           the classification bar, sub-line and footer must agree&quot;)
+            ok = False
+
+    doc.close()
+    return ok
+
+
+def main():
+    ap = argparse.ArgumentParser(description=&quot;Render and verify an Orion document&quot;)
+    ap.add_argument(&quot;html&quot;)
+    ap.add_argument(&quot;--out&quot;)
+    ap.add_argument(&quot;--check&quot;, nargs=&quot;*&quot;, default=[])
+    ap.add_argument(&quot;--stale&quot;, nargs=&quot;*&quot;, default=[])
+    ap.add_argument(&quot;--internal&quot;, action=&quot;store_true&quot;)
+    ap.add_argument(&quot;--quiet&quot;, action=&quot;store_true&quot;)
+    a = ap.parse_args()
+
+    html = Path(a.html)
+    if not html.exists():
+        sys.exit(f&quot;not found: {html}&quot;)
+    pdf = Path(a.out) if a.out else html.with_suffix(&quot;.pdf&quot;)
+
+    render(html, pdf, find_edge(), a.quiet)
+    ok = verify(pdf, a.check, a.stale, a.internal, a.quiet)
+
+    print((&quot;PASS  &quot; if ok else &quot;FAIL  &quot;) + str(pdf))
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</pre>
+</details>
+  </section>
+
+  <div class="foot mono"><span>Orion MIS &middot; British technology house</span><span>Source: Desktop\ORION\ORION BRAND\claude-pack</span></div>
+</div>
+<script>
+document.querySelectorAll('button.copy').forEach(b=>{
+  b.addEventListener('click',async()=>{
+    const t=document.getElementById(b.dataset.target).textContent;
+    try{await navigator.clipboard.writeText(t);b.textContent='Copied';b.classList.add('done');setTimeout(()=>{b.textContent='Copy file';b.classList.remove('done')},1800)}
+    catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.target));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Select all + Ctrl+C'}
+  });
+});
+</script>
+</body>
+</html>
