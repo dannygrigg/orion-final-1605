@@ -37,7 +37,7 @@ const HOST_LANDING = {
 
 // Cloudflare Web Analytics. Auto-install never injected on this Pages project,
 // so the beacon is added here. Internal tools (PIN-gated apps) are not tracked.
-const BEACON = `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4bf5f59015114651a5fd90e431ed9e8e"}'></script>`;
+const BEACON = `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d6c083d8264e4c558827a20858f718da"}'></script>`;
 const UNTRACKED = /^\/(live-|track-|apc-p1-|helios-t-|jess-f-|api\/|go\/)/;
 
 function withBeacon(res, url) {
