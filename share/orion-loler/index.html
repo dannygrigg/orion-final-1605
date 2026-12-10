@@ -70,8 +70,8 @@ footer{margin-top:22px;font-family:var(--mono);font-size:10.5px;letter-spacing:.
     <div class="f"><label>Year of manufacture</label><input id="year" inputmode="numeric" placeholder="2026"></div>
   </div>
   <div class="row2">
-    <div class="f"><label>Safe working load (kg)</label><input id="swl" inputmode="numeric"></div>
-    <div class="f"><label>Max persons</label><input id="persons" inputmode="numeric"></div>
+    <div class="f"><label>Safe working load (kg) · 1 person + goods</label><input id="swl" inputmode="numeric" value="120"></div>
+    <div class="f"><label>Max persons</label><input id="persons" inputmode="numeric" value="1"></div>
   </div>
   <div class="f"><label>Dock door / location</label><input id="door"></div>
   <div class="f"><label>Owner / employer</label><input id="owner" value="Whistl Fulfilment Central Limited"></div>
@@ -87,7 +87,7 @@ footer{margin-top:22px;font-family:var(--mono);font-size:10.5px;letter-spacing:.
   <div class="label">Checks · tap one each</div>
   <div id="checks"></div>
 
-  <div class="f"><label>Tests carried out (loads, method)</label><textarea id="tests" placeholder="e.g. full-range functional test; static test at ___ kg; 10 min drift test at rated load, drift ___ mm"></textarea></div>
+  <div class="f"><label>Tests carried out (loads, method)</label><textarea id="tests" style="min-height:110px">Functional test, full range, unloaded. Static test 150 kg (1.25 x 120 kg), raised and held: ___. Dynamic test 132 kg (1.1 x 120 kg), all movements: ___. Drift test 10 min at 120 kg: ___ mm.</textarea></div>
   <div class="f"><label>Defects found · action needed · by when</label><textarea id="defects" placeholder="None"></textarea></div>
 
   <div class="label">Result</div>
