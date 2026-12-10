@@ -250,6 +250,14 @@ export const DOCS = {
       'presentation.pptx': { name: 'APC Business Plan - v4 (editable).pptx', type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' },
     },
   },
+  'orion-boom-faults': {
+    title: 'Boom conveyor fault finder',
+    ref: 'Internal · SQ-A-4-5/10 · from OMM-TBC-001 Rev B · 10 Dec 2026',
+    customer: 'Orion MIS staff',
+    pinHash: 'b68bbdfa732321c043cb1d147fac3d1bdd8e0f4e4c88aa2cb88d1d16df5f3d74',
+    expires: null,
+    files: {},
+  },
   'orion-claude-pack': {
     title: 'Orion house style · Claude pack',
     ref: 'Internal · staff install guide · 9 Dec 2026',
