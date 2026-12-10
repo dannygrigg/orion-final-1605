@@ -292,4 +292,19 @@ export const DOCS = {
       'f/stills-scan-tunnel.jpg': { name: 'stills-scan-tunnel.jpg', type: 'image/jpeg', inline: true },
     },
   },
+  'millbray-depot-ideas': {
+    title: 'East London depot · layout ideas and ROM',
+    ref: 'ORI-MLB-OPT-001 · Rev A · 10 Dec 2026',
+    customer: 'Millbray Group',
+    pinHash: '06d5c7593a11388cd85970aed370fec8fd943bcd97072f8a450540f512b2b261',
+    expires: null,
+    files: {
+      'document.pdf': { name: 'ORI-MLB-OPT-001 Rev A - East London depot layout ideas and ROM.pdf', type: 'application/pdf' },
+      'f/landlord-shell.jpg': { name: 'landlord-shell.jpg', type: 'image/jpeg', inline: true },
+      'f/logos-orion-logo-white.png': { name: 'logos-orion-logo-white.png', type: 'image/png', inline: true },
+      'f/stills-helix-factory.jpg': { name: 'stills-helix-factory.jpg', type: 'image/jpeg', inline: true },
+      'f/stills-helix-jupiter-banks.jpg': { name: 'stills-helix-jupiter-banks.jpg', type: 'image/jpeg', inline: true },
+      'f/stills-helix-wheels.jpg': { name: 'stills-helix-wheels.jpg', type: 'image/jpeg', inline: true },
+    },
+  },
 };
