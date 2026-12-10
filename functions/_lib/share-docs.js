@@ -262,6 +262,7 @@ export const DOCS = {
       'f/rams.pdf': { name: 'Orion MIS - Whistl Wellingborough - Risk assessment and method statement - ORI-WLB-RAMS-001.pdf', type: 'application/pdf' },
       'f/sop.pdf': { name: 'Orion MIS - Whistl Wellingborough - Standard operating procedure - ORI-WLB-SOP-001.pdf', type: 'application/pdf' },
       'f/training.pdf': { name: 'Orion MIS - Whistl Wellingborough - Training handover - ORI-WLB-TRN-001.pdf', type: 'application/pdf' },
+      'f/training-record.pdf': { name: 'Orion MIS - Whistl Wellingborough - Training record - ORI-WLB-TRN-002.pdf', type: 'application/pdf' },
       'f/om-manual.pdf': { name: 'Orion MIS - Whistl Wellingborough - Operation and maintenance manual - OMM-TBC-001.pdf', type: 'application/pdf' },
       'f/specification.pdf': { name: 'Orion MIS - Whistl Wellingborough - Specification - ORI-WLB-SPEC-001.pdf', type: 'application/pdf' },
       'f/ga-standard.pdf': { name: 'Orion MIS - Whistl Wellingborough - GA drawing, standard boom - ORI_02_07_26.pdf', type: 'application/pdf' },
