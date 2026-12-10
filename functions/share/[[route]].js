@@ -228,6 +228,67 @@ export async function onRequest(context) {
     return json({ error: 'Method not allowed' }, 405);
   }
 
+  // ── records: photos of signed paper records, only for packs with `records: { pinHash }` ──
+  //   GET  /share/<slug>/records             → { records: [{ id, title, at, kb }] }  (any authed viewer)
+  //   GET  /share/<slug>/records/<id>        → the photo (image/jpeg, inline)
+  //   POST /share/<slug>/records             → { pin, title, img }   (img = data:image/jpeg;base64, ≤ 1.4 MB)
+  //   POST /share/<slug>/records/<id>/delete → { pin }
+  //   Upload and delete also need the staff PIN in records.pinHash; wrong PINs are rate-limited.
+  if ((rest === 'records' || rest.startsWith('records/')) && doc.records) {
+    if (!db) return json({ error: 'Storage unavailable' }, 503);
+    if (!globalThis.__shareRecordsReady) {
+      await db.prepare('CREATE TABLE IF NOT EXISTS share_records (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL, title TEXT NOT NULL, img TEXT NOT NULL, at TEXT NOT NULL)').run();
+      globalThis.__shareRecordsReady = true;
+    }
+    const recScope = scope + ':records';
+    const staffOk = async pin => {
+      if (await lockedOut(db, request, recScope)) return 'locked';
+      const ok = await safeEqual(await sha256hex(String(pin || '') + PIN_SALT), doc.records.pinHash);
+      if (!ok) await recordFail(db, request, recScope);
+      return ok ? 'ok' : 'bad';
+    };
+    const readJson = async () => {
+      if (!(request.headers.get('Content-Type') || '').includes('application/json')) return null;
+      try { return await request.json(); } catch { return null; }
+    };
+    if (rest === 'records' && method === 'GET') {
+      const { results } = await db.prepare('SELECT id, title, at, LENGTH(img) n FROM share_records WHERE slug = ? ORDER BY id DESC').bind(slug).all();
+      return json({ records: (results || []).map(r => ({ id: r.id, title: r.title, at: r.at, kb: Math.round(r.n * 0.75 / 1024) })) });
+    }
+    if (rest === 'records' && method === 'POST') {
+      const body = await readJson();
+      if (!body) return json({ error: 'JSON only' }, 415);
+      const s = await staffOk(body.pin);
+      if (s === 'locked') return json({ error: LOCKED_MSG }, 429);
+      if (s !== 'ok') return json({ error: 'Wrong staff PIN' }, 403);
+      const img = String(body.img || ''), title = String(body.title || '').trim().slice(0, 120) || 'Record';
+      if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img)) return json({ error: 'JPEG photo only' }, 400);
+      if (img.length > 1900000) return json({ error: 'Photo too large' }, 413);
+      const at = new Date().toISOString();
+      const r = await db.prepare('INSERT INTO share_records (slug, title, img, at) VALUES (?,?,?,?)').bind(slug, title, img, at).run();
+      return json({ ok: true, id: r.meta?.last_row_id, at });
+    }
+    const mr = rest.match(/^records\/(\d+)(\/delete)?$/);
+    if (mr && !mr[2] && method === 'GET') {
+      const row = await db.prepare('SELECT title, img FROM share_records WHERE slug = ? AND id = ?').bind(slug, Number(mr[1])).first();
+      if (!row) return html(NOT_FOUND, 404);
+      const bytes = Uint8Array.from(atob(row.img.split(',')[1]), c => c.charCodeAt(0));
+      const name = row.title.replace(/[^\w .-]+/g, '').trim() || 'record';
+      return new Response(bytes, { status: 200, headers: { ...baseHeaders, 'Content-Type': 'image/jpeg',
+        'Content-Disposition': `inline; filename="${name}.jpg"; filename*=UTF-8''${encodeURIComponent(name)}.jpg` } });
+    }
+    if (mr && mr[2] && method === 'POST') {
+      const body = await readJson();
+      if (!body) return json({ error: 'JSON only' }, 415);
+      const s = await staffOk(body.pin);
+      if (s === 'locked') return json({ error: LOCKED_MSG }, 429);
+      if (s !== 'ok') return json({ error: 'Wrong staff PIN' }, 403);
+      await db.prepare('DELETE FROM share_records WHERE slug = ? AND id = ?').bind(slug, Number(mr[1])).run();
+      return json({ ok: true });
+    }
+    return json({ error: 'Method not allowed' }, 405);
+  }
+
   // ── authed: serve from the asset store ──
   if (rest === '' || rest === 'index.html') {
     const res = await env.ASSETS.fetch(new URL(`/share/${slug}/index.html`, url.origin));

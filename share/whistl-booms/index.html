@@ -37,6 +37,15 @@ td{padding:10px 12px;border-bottom:1px solid var(--line)} td.a{color:var(--white
 .card.w{border-color:var(--warn)} .cl{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
 .card.w .cl{color:var(--warn)} .card p{margin:0;font-size:15px}
 .stat{border-left:2px solid var(--acc);padding-left:12px} .stat .n{font:700 30px 'Space Grotesk',sans-serif;color:var(--white)} .stat .u{font:11px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.rec{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.rc{background:linear-gradient(160deg,rgba(20,36,70,.92),rgba(11,20,40,.92));border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:block}
+.rc img{width:100%;height:150px;object-fit:cover;display:block;background:#0b1428}
+.rc div{padding:9px 11px} .rc b{display:block;color:var(--white);font:600 14px 'Space Grotesk',sans-serif} .rc span{font:11px 'IBM Plex Mono',monospace;color:var(--soft)}
+.up{margin-top:14px} .up summary{cursor:pointer;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.up .f{display:grid;gap:9px;margin-top:12px;max-width:520px}
+.up input{font:16px Inter,sans-serif;padding:11px 12px;border-radius:9px;border:2px solid transparent;background:#F4F7FC;color:#060A16;width:100%}
+.up button{font:600 16px 'Space Grotesk',sans-serif;padding:12px;border-radius:10px;border:0;background:var(--acc);color:#060A16;cursor:pointer}
+.up .msg{font-size:14px;color:var(--soft)} .del{font:11px 'IBM Plex Mono',monospace;color:var(--soft);background:none;border:0;cursor:pointer;padding:0;float:right}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
 a.tel{color:var(--white)}
 footer{margin-top:40px;font:10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
@@ -86,6 +95,48 @@ footer{margin-top:40px;font:10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em
 
 <div class="label">Equipment register</div><h2>Five machines, <span>one register.</span></h2>
 <table><thead><tr><th>Asset / serial</th><th>Type</th><th>Platform rating</th><th>Inspection regime</th></tr></thead><tbody><tr><td class='a'>WLB-TC-01</td><td>Standard</td><td>—</td><td>PUWER</td></tr><tr><td class='a'>WLB-TC-02</td><td>Standard</td><td>—</td><td>PUWER</td></tr><tr><td class='a'>WLB-TC-03</td><td>Standard</td><td>—</td><td>PUWER</td></tr><tr><td class='a'>WLB-TC-04</td><td>Man-rider</td><td>120 kg · 1 person</td><td>LOLER · 6-monthly</td></tr><tr><td class='a'>WLB-TC-05</td><td>Man-rider</td><td>120 kg · 1 person</td><td>LOLER · 6-monthly</td></tr></tbody></table>
+
+<div class="label">Signed records</div><h2>Training and examination <span>records.</span></h2>
+<p class="lead" style="margin-bottom:14px">Photos of the signed paper records: training sheets, LOLER reports and handover sign-offs. Tap one to open it full size.</p>
+<div class="rec" id="rec"><p class="msg" style="color:var(--soft)">Loading…</p></div>
+<details class="up"><summary>Add a photo · Orion staff</summary>
+  <div class="f">
+    <input id="rt" placeholder="Title, e.g. Training record 11/12/2026 sheet 1" maxlength="120">
+    <input id="rf" type="file" accept="image/*" capture="environment">
+    <input id="rp" type="password" inputmode="numeric" placeholder="Staff PIN" autocomplete="off">
+    <button id="rb" type="button">Upload photo</button>
+    <div class="msg" id="rm"></div>
+  </div>
+</details>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  async function list(){
+    try{ const r=await fetch('records',{cache:'no-store'}); const d=await r.json();
+      $('rec').innerHTML = d.records.length ? d.records.map(x=>`<a class="rc" href="records/${x.id}" target="_blank" rel="noopener"><img loading="lazy" src="records/${x.id}" alt=""><div><b>${esc(x.title)}</b><span>${new Date(x.at).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})}</span><button class="del" data-id="${x.id}" type="button">delete</button></div></a>`).join('')
+        : '<p class="msg">No records uploaded yet.</p>';
+    }catch(e){ $('rec').innerHTML='<p class="msg">Could not load records.</p>'; }
+  }
+  function shrink(file){ return new Promise((ok,bad)=>{ const im=new Image(); im.onload=()=>{ const k=Math.min(1,2000/Math.max(im.width,im.height)); const c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); let q=.8, u=c.toDataURL('image/jpeg',q); while(u.length>1800000&&q>.35){q-=.1;u=c.toDataURL('image/jpeg',q);} URL.revokeObjectURL(im.src); ok(u); }; im.onerror=bad; im.src=URL.createObjectURL(file); }); }
+  $('rb').onclick=async()=>{
+    const f=$('rf').files[0]; if(!f){ $('rm').textContent='Take or choose a photo first.'; return; }
+    if(!$('rp').value){ $('rm').textContent='Enter the staff PIN.'; return; }
+    $('rb').disabled=true; $('rm').textContent='Uploading…';
+    try{ const img=await shrink(f);
+      const r=await fetch('records',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:$('rp').value,title:$('rt').value||f.name,img})});
+      const d=await r.json(); if(!r.ok) throw new Error(d.error||'Upload failed');
+      $('rm').textContent='Uploaded.'; $('rf').value=''; $('rt').value=''; list();
+    }catch(e){ $('rm').textContent=e.message; } finally { $('rb').disabled=false; }
+  };
+  $('rec').addEventListener('click',async e=>{
+    const b=e.target.closest('.del'); if(!b) return; e.preventDefault();
+    const pin=$('rp').value||prompt('Staff PIN to delete this record'); if(!pin||!confirm('Delete this record photo?')) return;
+    const r=await fetch('records/'+b.dataset.id+'/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin})});
+    const d=await r.json(); if(!r.ok) alert(d.error||'Delete failed'); list();
+  });
+  list();
+})();
+</script>
 
 <div class="label">Keeping it compliant</div><h2>What happens <span>next.</span></h2>
 <div class="grid">
