@@ -153,7 +153,7 @@ function load(){
   if(!$("next").value) setNext();
   paint();
 }
-function setNext(){ const d=new Date($("date").value||Date.now()); d.setMonth(d.getMonth()+6); $("next").value=d.toISOString().slice(0,10); }
+function setNext(){ const v=$("date").value||new Date().toISOString().slice(0,10); const [Y,M,D]=v.split("-").map(Number); const last=new Date(Date.UTC(Y,M-1+7,0)).getUTCDate(); const d=new Date(Date.UTC(Y,M-1+6,Math.min(D,last))); $("next").value=d.toISOString().slice(0,10); }
 
 document.addEventListener("click",e=>{
   const b=e.target.closest(".seg button"); if(!b) return;
