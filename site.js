@@ -7,7 +7,10 @@
 //     (replaces Tawk — works offline, no third-party widget,
 //      submits direct to Basin → info@orionmis.co.uk)
 // ════════════════════════════════════════════════════════════════
-(  // Lazy-load Turnstile and render into a container (dynamic forms can't
+(function () {
+  'use strict';
+
+  // Lazy-load Turnstile and render into a container (dynamic forms can't
   // use the implicit widget scan).
   function orionTurnstile(container) {
     function render(){ try { window.turnstile.render(container, { sitekey: TURNSTILE_SITEKEY, theme: 'dark' }); } catch(e){} }
@@ -17,9 +20,6 @@
     sc.async = true; sc.onload = render;
     document.head.appendChild(sc);
   }
-
-  function () {
-  'use strict';
 
   // ──────────────────────────────────────────────────────────────
   // 1. CONFIG
@@ -63,6 +63,55 @@
     gtag('js', new Date());
     gtag('config', GA4_MEASUREMENT_ID, { anonymize_ip: true });
   }
+
+  // ──────────────────────────────────────────────────────────────
+  // 3b. FIRST-PARTY CLICK EVENTS — no cookies, no IDs, no consent needed
+  //     Posts {n,p,t,r} to /api/event (D1 site_events) for the daily
+  //     website report. Page views come from Cloudflare Web Analytics;
+  //     this only records the actions the business cares about.
+  // ──────────────────────────────────────────────────────────────
+  var EVENT_ENDPOINT = '/api/event';
+
+  // Map a clicked link to an event name, or null to ignore it.
+  function classify(a) {
+    var tracked = a.getAttribute('data-track');
+    if (tracked) return tracked.toLowerCase().replace(/[^a-z0-9_-]/g, '-').slice(0, 40);
+    var href = a.getAttribute('href') || '';
+    if (/^tel:/i.test(href)) return 'call';
+    if (/^mailto:/i.test(href)) return 'email';
+    if (/^https:\/\/wa\.me\//i.test(href)) return 'whatsapp';
+    if (/calendly\.com|\/go\/li-call/i.test(href)) return 'book_call';
+    if (/(^|\/)sketch(\.html)?(\?|#|$)/i.test(href)) return 'sketch';
+    if (/solution-builder|courier-builder/i.test(href)) return 'builder';
+    if (/crew-sizing/i.test(href)) return 'crew_sizing';
+    if (/\.pdf(\?|#|$)/i.test(href)) return 'download';
+    if (/^#(roi|contact)$/i.test(href)) return href.slice(1).toLowerCase();
+    if (/^https?:\/\//i.test(href)) {
+      try {
+        var h = new URL(href).hostname;
+        if (!/(^|\.)orionmis\.co\.uk$/i.test(h)) return 'outbound';
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  function sendEvent(name, target) {
+    var ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    var payload = JSON.stringify({ n: name, p: location.pathname, t: String(target || '').slice(0, 200), r: ref });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(EVENT_ENDPOINT, payload)) return; } catch (e) {}
+    try { fetch(EVENT_ENDPOINT, { method: 'POST', body: payload, keepalive: true, headers: { 'Content-Type': 'text/plain' } }); } catch (e) {}
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('a[href], [data-track]') : null;
+    if (!el) return;
+    var name = classify(el);
+    if (name) sendEvent(name, el.getAttribute('href') || el.getAttribute('data-track'));
+  }, true);
+
+  // Tools (sketch, builders) can log their own steps: orionTrack('sketch_submit')
+  window.orionTrack = sendEvent;
 
   // ──────────────────────────────────────────────────────────────
   // 4. APPLY CONSENT

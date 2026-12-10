@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "orion-site-daily-report",
+  "main": "index.js",
+  "compatibility_date": "2026-05-17",
+  "observability": { "enabled": true },
+  "triggers": {
+    // 06:30 UTC = 07:30 UK in summer (BST), 06:30 UK in winter.
+    "crons": ["30 6 * * *"]
+  }
+}
