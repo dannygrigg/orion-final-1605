@@ -258,6 +258,14 @@ export const DOCS = {
     expires: null,
     files: {},
   },
+  'orion-loler': {
+    title: 'LOLER thorough examination · man-rider boom',
+    ref: 'Internal · phone form, PDF made on the device · 10 Dec 2026',
+    customer: 'Orion MIS staff',
+    pinHash: '8ce3db4b24e543108618129da78cc1134063a8c4274c8feff4c742bdf570f969',
+    expires: null,
+    files: {},
+  },
   'orion-claude-pack': {
     title: 'Orion house style · Claude pack',
     ref: 'Internal · staff install guide · 9 Dec 2026',
