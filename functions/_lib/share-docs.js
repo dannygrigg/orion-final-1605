@@ -250,6 +250,17 @@ export const DOCS = {
       'presentation.pptx': { name: 'APC Business Plan - v4 (editable).pptx', type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' },
     },
   },
+  'whistl-booms-recovery': {
+    title: 'Over-run recovery · authorised persons only',
+    ref: 'Wellingborough · WLB-TC-01 to 05 · separate PIN',
+    customer: 'Whistl Fulfilment Central Limited',
+    log: true,
+    alertName: 'Whistl over-run recovery page',
+    alert: true,
+    pinHash: 'd7248c34b863e8cd7d85712d704266deadbb36390898fe21d728ded490a99726',
+    expires: null,
+    files: {},
+  },
   'whistl-booms': {
     title: 'Boom conveyor documents',
     ref: 'Wellingborough · 5 × SQ-A-4-5/10 · WLB-TC-01 to 05',
