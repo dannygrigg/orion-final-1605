@@ -47,6 +47,14 @@ td{padding:10px 12px;border-bottom:1px solid var(--line)} td.a{color:var(--white
 .up button{font:600 16px 'Space Grotesk',sans-serif;padding:12px;border-radius:10px;border:0;background:var(--acc);color:#060A16;cursor:pointer}
 .up .msg{font-size:14px;color:var(--soft)} .del{font:11px 'IBM Plex Mono',monospace;color:var(--soft);background:none;border:0;cursor:pointer;padding:0;float:right}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:720px){.sw{grid-template-columns:1fr}}
+.sl{list-style:none;padding:0;margin:10px 0 0} .sl li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px} .sl li:last-child{border-bottom:0}
+.sl b{display:block;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+.wcdg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 10px}
+.wcdg div{border-left:2px solid #7CF3D0;padding-left:10px} .wcdg b{display:block;font:700 30px 'Space Grotesk',sans-serif;color:var(--white);font-variant-numeric:tabular-nums}
+.wcdg i{font:normal 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#8A97AD}
+.wsub{font-size:14px!important} .wx{margin-top:10px} .wx summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:15px;list-style:none} .wx summary::-webkit-details-marker{display:none}
+.wr.over .wcdg div{border-left-color:var(--warn)}
 .lo{background:linear-gradient(160deg,rgba(20,36,70,.92),rgba(11,20,40,.92));border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:12px;padding:18px 18px 10px;margin-bottom:12px}
 .lo.pend{border-left-color:var(--warn);padding-bottom:16px}
 .lh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
@@ -77,6 +85,34 @@ footer{margin-top:40px;font:10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em
   <div class="stat"><div class="n">6 months</div><div class="u">Man-rider LOLER interval</div></div>
 </div>
 
+<div class="label">Support and warranty</div><h2>Logging a fault, <span>and what is covered.</span></h2>
+<div class="sw">
+ <div class="card">
+  <div class="cl">Support</div>
+  <p>Whistl does not currently have a paid support agreement with Orion. Faults are handled as follows:</p>
+  <ul class="sl">
+   <li><b>Hours</b> Monday to Friday, 09:00 to 17:00</li>
+   <li><b>Usual response</b> within 4 working hours</li>
+   <li><b>Fastest route</b> log the fault in the WhatsApp group, with the asset number, the lamps lit and what the machine will not do</li>
+   <li><b>Or</b> call the Orion office on <a class="tel" href="tel:+443333355269">0333 335 5269</a></li>
+  </ul>
+  <a class="wa" data-ev="raise-issue" href="https://chat.whatsapp.com/ENIMYLVwbMCIkI3ULmYZDP" target="_blank" rel="noopener">Log a fault · WhatsApp ↗</a>
+ </div>
+ <div class="card wr">
+  <div class="cl">Warranty · parts only · return to base</div>
+  <div class="wcdg" id="wcd"><div><b id="wd">–</b><i>days</i></div><div><b id="wh">–</b><i>hrs</i></div><div><b id="wm">–</b><i>min</i></div><div><b id="ws">–</b><i>sec</i></div></div>
+  <p class="wsub">24 months from handover, 11 December 2026 17:00, to <b>11 December 2028 17:00</b>.</p>
+  <details class="wx"><summary>What "parts only, return to base" means ›</summary>
+   <ul class="sl">
+    <li><b>Covered</b> a part that fails within the warranty period because of a defect in its materials or manufacture.</li>
+    <li><b>How it works</b> report the fault to Orion first. The failed part is removed and returned to Orion for assessment. If the defect is confirmed, the replacement part is supplied free of charge.</li>
+    <li><b>Not covered</b> labour, call-outs, travel and site visits to diagnose, remove or fit parts. These are charged at Orion's standard rates.</li>
+    <li><b>Not covered</b> damage from impact or misuse, and any part repaired or modified by a third party without Orion's agreement.</li>
+   </ul>
+  </details>
+ </div>
+</div>
+
 <div class="label">LOLER inspection</div><h2>Man-rider <span>examinations.</span></h2>
 <p class="lead" style="margin-bottom:14px">Thorough examination of each man-rider platform under LOLER 1998, every 6 months. Each card shows the latest result, the date the next examination is due, and the signed report.</p>
 <div class="lo ok">
@@ -99,6 +135,10 @@ footer{margin-top:40px;font:10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em
   <div class="dm"><span class="ref">11/12/2026</span><span class="dl">PDF · 2.4 MB ↓</span></div></a>
 </div>
 <script>
+(function(){var end=new Date('2028-12-11T17:00:00Z').getTime(),$=function(i){return document.getElementById(i)};if(!$('wcd'))return;
+function t(){var ms=end-Date.now(); if(ms<=0){$('wd').textContent='0';$('wh').textContent=$('wm').textContent=$('ws').textContent='00';document.querySelector('.wr').classList.add('over');return;}
+var s=Math.floor(ms/1000);$('wd').textContent=Math.floor(s/86400).toLocaleString('en-GB');$('wh').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');$('wm').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');$('ws').textContent=String(s%60).padStart(2,'0');}
+t();setInterval(t,1000);})();
 document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){try{fetch(location.pathname.replace(/[^/]*$/,'')+'events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({e:a.dataset.ev,t:a.textContent.slice(0,150)}),keepalive:true,credentials:'same-origin'}).catch(function(){});}catch(_){}});});
 document.querySelectorAll('.cd').forEach(function(el){
   var d=Math.ceil((new Date(el.dataset.due+'T00:00:00')-new Date())/86400000);
@@ -216,7 +256,7 @@ document.querySelectorAll('.cd').forEach(function(el){
   <div class="card w"><div class="cl">Man-rider units · WLB-TC-04, 05</div><p>Thorough examination by a competent person at least every 6 months, using the LOLER form above. Keep each signed report with the equipment records. A defect that is a danger to persons is reported to the HSE within 28 days.</p></div>
   <div class="card"><div class="cl">All units · daily</div><p>Pre-use check from the SOP before each shift. Planned maintenance to the schedule in the O&amp;M manual. Only trained operators, recorded on the training record.</p></div>
   <div class="card"><div class="cl">Something not right</div><p>Isolate the unit and open the fault finder. If it does not clear, raise it in the <a class="tel" data-ev="raise-issue" href="https://chat.whatsapp.com/ENIMYLVwbMCIkI3ULmYZDP" target="_blank" rel="noopener">boom support WhatsApp group</a> or call Orion on <a class="tel" href="tel:+443333355269">0333 335 5269</a>, with the asset number from the label on the base cabinet.</p></div>
-  <div class="card"><div class="cl">Warranty</div><p>24 months from handover. Report faults to Orion before any third-party repair or modification.</p></div>
+  <div class="card"><div class="cl">Warranty</div><p>Parts only, return to base, 24 months from handover (to 11 December 2028). Report faults to Orion before any third-party repair or modification. See Support and warranty above.</p></div>
 </div>
 <footer>Orion MIS Ltd · No1 Fontwell Avenue, Eastergate, Chichester PO20 3RU · 0333 335 5269 · info@orionmis.co.uk · page updated 10 December 2026</footer>
 </div></body></html>
