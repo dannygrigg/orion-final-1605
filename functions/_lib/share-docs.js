@@ -270,7 +270,7 @@ export const DOCS = {
       'f/ga-standard.pdf': { name: 'Orion MIS - Whistl Wellingborough - GA drawing, standard boom - ORI_02_07_26.pdf', type: 'application/pdf' },
       'f/ga-man-rider.pdf': { name: 'Orion MIS - Whistl Wellingborough - GA drawing, man-rider boom - ORI_02_07_26.pdf', type: 'application/pdf' },
       'f/loler-wlb-tc-04-2026-12-11.pdf': { name: 'Orion MIS - Whistl Wellingborough - LOLER report - WLB-TC-04 - 2026-12-11.pdf', type: 'application/pdf' },
-      'f/schematic-control-cabinet.pdf': { name: 'Orion MIS - Whistl Wellingborough - Electrical schematic, control cabinet.pdf', type: 'application/pdf' },
+      'f/schematic-control-cabinet.pdf': { name: 'Orion MIS - Whistl Wellingborough - Electrical schematic, control cabinet.pdf', type: 'application/pdf', inline: true },
       'f/schematic-chassis.pdf': { name: 'Orion MIS - Whistl Wellingborough - Electrical schematic, chassis cabinet.pdf', type: 'application/pdf' },
       'f/fault-finder.html': { name: 'Boom conveyor fault finder.html', type: 'text/html; charset=utf-8', inline: true },
     },

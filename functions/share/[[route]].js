@@ -347,7 +347,7 @@ export async function onRequest(context) {
   }
   const file = doc.files[rest];
   if (!file) return html(NOT_FOUND, 404);
-  logEv('open', file.name.replace(/^Orion MIS - Whistl Wellingborough - /, '').replace(/^Orion MIS - [^-]+ - /, ''));
+  if (method !== 'HEAD') logEv('open', file.name.replace(/^Orion MIS - Whistl Wellingborough - /, '').replace(/^Orion MIS - [^-]+ - /, ''));
   const res = await env.ASSETS.fetch(new URL(`/share/${slug}/${rest}`, url.origin));
   if (res.status === 404) return html(NOT_FOUND, 404);
   const h = new Headers();

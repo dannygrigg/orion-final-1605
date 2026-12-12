@@ -48,6 +48,9 @@ b{color:var(--white);font-weight:600}
 .card .how{font-size:15px;color:var(--text)}
 .card ol{margin:6px 0 4px;padding-left:22px}.card ol li{margin:5px 0}.card ol li::marker{color:var(--acc);font-family:var(--mono);font-size:13px}
 .card img{display:block;max-width:100%;max-height:200px;border-radius:9px;margin:10px 0 4px;background:#fff}
+.dwg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;border:1px solid var(--acc);border-radius:10px;background:rgba(58,160,255,.10);text-decoration:none;color:inherit}
+.dwg b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.dwg span{font-size:14px}.dwg i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--acc);white-space:nowrap}
 .card .ref{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-top:10px}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
 .btns.one{grid-template-columns:1fr}
@@ -208,6 +211,46 @@ function home(){
 // Visit log: posts to /share/<slug>/events when served from a share pack; silent anywhere else.
 const LOG_URL=(location.pathname.match(/^\/share\/[a-z0-9-]+\//i)||[''])[0];
 function track(e,t){ if(!LOG_URL) return; try{ fetch(LOG_URL+'events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({e:e,t:String(t).replace(/<[^>]+>/g,'').slice(0,150)}),keepalive:true,credentials:'same-origin'}).catch(()=>{}); }catch(_){} }
+// Wiring diagram links: tree.node -> [PDF page of the control-cabinet schematic, parts to look at].
+// Shown only where the pack serves DWG_FILE next to this page (checked once on load).
+const DWG_FILE='schematic-control-cabinet.pdf';
+const DWG={
+ 'power.p1':[3,'Isolator Q1, 40 A'],'power.p2':[4,'Power lamp P1, 24 V supply PS1, breakers F4 and F5'],
+ 'power.p3':[3,'Incoming 400 V 3-phase supply'],'power.p3f':[3,'Incoming 400 V 3-phase supply'],
+ 'power.p4':[3,'Breakers: F1 16 A main, F2 belt, F3 telescopic (pages 6-7), F4 and F5 control (page 4)'],'power.p4f':[3,'Breakers F1 to F5'],
+ 'power.p5':[3,'On these machines the supply relay is JVR, phase-sequence relay RM22TG20'],'power.p5f':[3,'Phase-sequence relay JVR'],
+ 'power.p5c':[4,'On these machines: 24 V DC supply PS1 (ABL2REM24045K), fed by F4, control by F5'],'power.p5e':[4,'24 V DC supply PS1, breakers F4 and F5'],
+ 'power.p5d':[3,'Incoming supply and main contactors KM1, KM2'],'power.p5g':[3,'Incoming supply and main contactors KM1, KM2'],
+ 'power.p6':[10,'Safety relay KAPO'],'power.p7':[6,'Belt inverter A1 (page 6), telescopic inverter A2 (page 7), pump breaker MB1 (page 9)'],
+ 'power.p8':[13,'Start buttons and PLC inputs'],'power.p8f':[13,'Start buttons and PLC inputs'],
+ 'estop.e1':[11,'E-stop chain: cabinet, nose and platform stations'],'estop.e1f':[10,'Safety relay KAPO: reset needs main contactor KM1 dropped out'],
+ 'estop.e2':[12,'Nose bumpers in the E-stop chain'],'estop.e2f':[12,'Nose bumpers in the E-stop chain'],
+ 'estop.e3':[11,'E-stop chain wiring'],'estop.e3f':[10,'Safety relay KAPO and its feedback from KM1'],
+ 'fault.f1':[6,'Belt inverter A1 (page 6), telescopic inverter A2 (page 7), pump breaker MB1 (page 9)'],
+ 'fault.f2':[6,'Belt inverter A1 ATV305, motor MA1 3 kW, breaker F2'],'fault.f2f':[6,'Belt inverter A1, breaker F2'],'fault.f3':[6,'Belt inverter A1, breaker F2'],
+ 'fault.f4':[7,'Telescopic inverter A2 ATV320, brake resistor, breaker F3'],
+ 'belt.b1':[4,'Power lamp P1, 24 V supply'],'belt.b2':[13,'Load / unload selector input'],'belt.b2f':[13,'Load / unload selector input'],
+ 'belt.b3':[6,'Belt inverter A1, run relays KA1 forward, KA2 reverse'],'belt.b4':[6,'Belt inverter A1'],'belt.b4f':[6,'Belt inverter A1'],
+ 'belt.b4b':[13,'Start and stop buttons, PLC inputs'],'belt.b5':[6,'Belt motor MA1 3 kW and cable'],'belt.b5f':[6,'Belt motor MA1 3 kW and cable'],'belt.b6':[6,'Belt drive MA1'],
+ 'extend.x1':[13,'Extend limit switch SQ1'],'extend.x1y':[13,'Extend limit switch SQ1'],'extend.x1g':[13,'Extend limit switch SQ1 (XCE145C)'],
+ 'extend.x2':[12,'Nose bumpers in the E-stop chain'],'extend.e2f_x':[12,'Nose bumpers in the E-stop chain'],'extend.x3':[7,'Telescopic inverter A2'],
+ 'extend.x4':[8,'Telescopic motor MA2 0.75 kW, cable and brake'],'extend.x4f':[8,'Telescopic motor MA2 cable and brake'],'extend.x5':[7,'Telescopic inverter A2, relays KA3 extend, KA4 retract'],
+ 'retract.r1':[13,'Retract limit switch SQ2'],'retract.r1y':[13,'Retract limit switch SQ2'],'retract.r1g':[13,'Retract limit switch SQ2 (XCE145C)'],
+ 'retract.r2':[10,'Safety relay KAPO'],'retract.r3':[7,'Telescopic inverter A2'],'retract.r4':[8,'Telescopic motor MA2 cable and brake'],'retract.x4f':[8,'Telescopic motor MA2 cable and brake'],
+ 'retract.r5':[7,'Telescopic inverter A2, relays KA3 extend, KA4 retract'],
+ 'lift.l0':[9,'Hydraulic pump MA3 2.2 kW'],'lift.l1':[9,'Pump motor MA3, contactor KM3, relay KA6'],'lift.l2':[9,'Pump motor breaker MB1 (GV2-ME14C, 6-10 A) = the thermal relay'],
+ 'lift.l2f':[9,'Pump motor breaker MB1: reset button on the breaker'],'lift.l3':[9,'Pump motor cable'],'lift.x4f':[9,'Pump motor cable'],
+ 'lift.l3g':[14,'Upper limit SQ4, lower limit SQ3, PLC inputs'],'lift.l4':[14,'Upper limit SQ4'],'lift.l4f':[14,'Upper limit SQ4'],
+ 'lift.l5':[3,'Phase-sequence relay JVR'],'lift.l6':[9,'Solenoid valve relay KA7'],'lift.d1':[9,'Solenoid valve relay KA7'],'lift.d1f':[9,'Solenoid valve relay KA7'],'lift.d2':[9,'Pump and valve control'],
+ 'dir.w1':[13,'Load / unload selector input'],'dir.w1f':[13,'Load / unload selector input'],'dir.w2':[3,'Phase-sequence relay JVR'],
+ 'inv.i1':[6,'Belt inverter A1 ATV305'],'inv.i2':[7,'Telescopic inverter A2 ATV320']
+};
+let DWG_OK=false;
+if(LOG_URL){ fetch(DWG_FILE,{method:'HEAD',credentials:'same-origin'}).then(r=>{ if(r.ok){ DWG_OK=true; if(stack.length) render(); } }).catch(()=>{}); }
+function dwgLink(f){
+  const d=DWG_OK&&f.tree!=='_call'&&DWG[f.tree+'.'+f.node]; if(!d) return '';
+  return `<a class="dwg" href="${DWG_FILE}#page=${d[0]}" target="_blank" rel="noopener" data-p="${d[0]}"><span><b>Wiring diagram · page ${d[0]}</b>${d[1]}</span><i>Open ↗</i></a>`;
+}
 function start(tid){ track('ff-symptom', BYID[tid].n+' '+BYID[tid].t); stack=[{tree:tid,node:BYID[tid].start}]; render(); }
 function go(target, ans){
   const cur=nodeOf(stack[stack.length-1]); track('ff-answer', (cur.q||cur.t)+' → '+ans);
@@ -225,7 +268,7 @@ function render(){
   history.replaceState(null,'','#'+(stack[0].tree));
   const trail = stack.slice(0,-1).map(s=>{const nn=nodeOf(s); const lab=(nn.q||nn.t).replace(/<[^>]+>/g,''); const short=lab.length>46?lab.slice(0,44)+'…':lab; const cls=s.ans==='Yes'?'y':s.ans==='No'?'n':''; return `<span class="${cls}">${s.jump?'→ ':''}${short}${s.ans?' · '+s.ans:''}</span>`}).join('');
   const img = n.img?`<img src="${IMG[n.img]}" alt="">`:'';
-  const ref = n.ref?`<div class="ref">${n.ref}</div>`:'';
+  const ref = (n.ref?`<div class="ref">${n.ref}</div>`:'')+dwgLink(f);
   const steps = n.steps?`<ol class="steps">${n.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`:'';
   let body, btns;
   if(n.q){
@@ -240,6 +283,7 @@ function render(){
   app.innerHTML = `<div class="label">${tr?tr.n+' · '+tr.t:'Escalate'}</div>${trail?`<div class="trail">${trail}</div>`:''}${body}${btns}
    <div class="nav"><button id="bk">← Back</button><button id="hm">All symptoms</button></div>`;
   app.querySelectorAll('button.a').forEach(b=>b.onclick=()=>go(b.dataset.go,b.dataset.ans));
+  app.querySelectorAll('a.dwg').forEach(a=>a.onclick=()=>track('ff-diagram','page '+a.dataset.p+' · '+(n.q||n.t)));
   document.getElementById('bk').onclick=back; document.getElementById('hm').onclick=home;
   window.scrollTo(0,0);
 }
