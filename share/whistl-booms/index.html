@@ -79,6 +79,13 @@ footer{margin-top:40px;font:10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em
   <p class="lead">Certificates, manuals and procedures for the five SQ-A-4-5/10 boom conveyors. Download what you need; this page is kept up to date as documents are revised.</p>
   <a class="wa" data-ev="raise-issue" href="https://chat.whatsapp.com/ENIMYLVwbMCIkI3ULmYZDP" target="_blank" rel="noopener">Raise an issue on a boom · WhatsApp ↗</a>
 </div></div>
+
+<div class="label">Service and faults</div><h2>Faults and <span>recoveries.</span></h2>
+<a class="doc" href="f/fault-report-wlb-tc-01-2026-12-12.pdf" download>
+  <div class="dt"><b>Fault report, WLB-TC-01, 12 Dec 2026</b><span>Stopped fully extended on the over-run switch. Recovered by phone, back in service 18:23. Actions listed.</span></div>
+  <div class="dm"><span class="ref">ORI-WLB-FLT-001 Rev A</span><span class="dl">PDF · 0.9 MB ↓</span></div></a>
+<a class="doc" href="/share/whistl-booms-recovery/" target="_blank" rel="noopener"><div class="dt"><b>Over-run recovery · authorised persons only</b><span>For trained, signed-on staff with Orion approval. Separate PIN, issued by Orion.</span></div><div class="dm"><span class="ref">ORI-WLB-SOP-002</span><span class="dl">Open ↗</span></div></a>
+
 <div class="stats">
   <div class="stat"><div class="n">5 machines</div><div class="u">WLB-TC-01 to 05</div></div>
   <div class="stat"><div class="n">3 + 2</div><div class="u">Standard · man-rider</div></div>
@@ -100,8 +107,7 @@ footer{margin-top:40px;font:10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em
  </div>
  <div class="card wr">
   <div class="cl">Warranty · parts only · return to base</div>
-  <div class="wcdg" id="wcd"><div><b id="wd">–</b><i>days</i></div><div><b id="wh">–</b><i>hrs</i></div><div><b id="wm">–</b><i>min</i></div><div><b id="ws">–</b><i>sec</i></div></div>
-  <p class="wsub">24 months from handover, 11 December 2026 17:00, to <b>11 December 2028 17:00</b>.</p>
+  <p class="wsub">24 months from handover on 11 December 2026, <b>valid to 11 December 2028</b>.</p>
   <details class="wx"><summary>What "parts only, return to base" means ›</summary>
    <ul class="sl">
     <li><b>Covered</b> a part that fails within the warranty period because of a defect in its materials or manufacture.</li>
@@ -135,10 +141,6 @@ footer{margin-top:40px;font:10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em
   <div class="dm"><span class="ref">11/12/2026</span><span class="dl">PDF · 2.4 MB ↓</span></div></a>
 </div>
 <script>
-(function(){var end=new Date('2028-12-11T17:00:00Z').getTime(),$=function(i){return document.getElementById(i)};if(!$('wcd'))return;
-function t(){var ms=end-Date.now(); if(ms<=0){$('wd').textContent='0';$('wh').textContent=$('wm').textContent=$('ws').textContent='00';document.querySelector('.wr').classList.add('over');return;}
-var s=Math.floor(ms/1000);$('wd').textContent=Math.floor(s/86400).toLocaleString('en-GB');$('wh').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');$('wm').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');$('ws').textContent=String(s%60).padStart(2,'0');}
-t();setInterval(t,1000);})();
 document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){try{fetch(location.pathname.replace(/[^/]*$/,'')+'events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({e:a.dataset.ev,t:a.textContent.slice(0,150)}),keepalive:true,credentials:'same-origin'}).catch(function(){});}catch(_){}});});
 document.querySelectorAll('.cd').forEach(function(el){
   var d=Math.ceil((new Date(el.dataset.due+'T00:00:00')-new Date())/86400000);
@@ -166,11 +168,6 @@ document.querySelectorAll('.cd').forEach(function(el){
 <a class="doc ff" href="f/fault-finder.html" target="_blank" rel="noopener">
   <div class="dt"><b>Fault finder</b><span>Step-by-step troubleshooting: pick the symptom, answer the questions, get the fix. Works on a phone.</span></div>
   <div class="dm"><span class="ref">From OMM-TBC-001 §C</span><span class="dl">Open ↗</span></div></a>
-<div class="label">Service and faults</div><h2>Fault reports and <span>actions.</span></h2>
-<a class="doc" href="f/fault-report-wlb-tc-01-2026-12-12.pdf" download>
-  <div class="dt"><b>Fault report, WLB-TC-01, 12 Dec 2026</b><span>Stopped fully extended on the over-run switch. Recovered by phone, back in service 18:23. Actions listed.</span></div>
-  <div class="dm"><span class="ref">ORI-WLB-FLT-001 Rev A</span><span class="dl">PDF · 0.9 MB ↓</span></div></a>
-<a class="doc" href="/share/whistl-booms-recovery/" target="_blank" rel="noopener"><div class="dt"><b>Over-run recovery · authorised persons only</b><span>For trained, signed-on staff with Orion approval. Separate PIN, issued by Orion.</span></div><div class="dm"><span class="ref">ORI-WLB-SOP-002</span><span class="dl">Open ↗</span></div></a>
 <div class="label">Technical</div><h2>Manuals and <span>drawings.</span></h2>
 <a class="doc" href="f/om-manual.pdf" download>
   <div class="dt"><b>Operation and maintenance manual</b><span>Controls, maintenance schedule, lubrication, fault tables, spares.</span></div>
