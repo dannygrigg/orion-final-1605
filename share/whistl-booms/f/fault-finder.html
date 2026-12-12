@@ -205,12 +205,17 @@ function home(){
   app.querySelectorAll('.sym').forEach(b=>b.onclick=()=>start(b.dataset.t));
   window.scrollTo(0,0);
 }
-function start(tid){ stack=[{tree:tid,node:BYID[tid].start}]; render(); }
+// Visit log: posts to /share/<slug>/events when served from a share pack; silent anywhere else.
+const LOG_URL=(location.pathname.match(/^\/share\/[a-z0-9-]+\//i)||[''])[0];
+function track(e,t){ if(!LOG_URL) return; try{ fetch(LOG_URL+'events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({e:e,t:String(t).replace(/<[^>]+>/g,'').slice(0,150)}),keepalive:true,credentials:'same-origin'}).catch(()=>{}); }catch(_){} }
+function start(tid){ track('ff-symptom', BYID[tid].n+' '+BYID[tid].t); stack=[{tree:tid,node:BYID[tid].start}]; render(); }
 function go(target, ans){
+  const cur=nodeOf(stack[stack.length-1]); track('ff-answer', (cur.q||cur.t)+' → '+ans);
   stack[stack.length-1].ans = ans;
   if(target==='call'){ stack.push({tree:'_call',node:'call'}); }
   else if(target.startsWith('go:')){ const t=target.slice(3); stack.push({tree:t,node:BYID[t].start,jump:true}); }
   else stack.push({tree:stack[stack.length-1].tree,node:target});
+  const nn=nodeOf(stack[stack.length-1]); if(nn.kind) track(nn.kind==='call'?'ff-call':'ff-fix', nn.t);
   render();
 }
 function back(){ if(stack.length<=1) return home(); stack.pop(); delete stack[stack.length-1].ans; render(); }

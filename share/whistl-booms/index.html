@@ -176,6 +176,25 @@ document.querySelectorAll('.cd').forEach(function(el){
 })();
 </script>
 
+<details class="up" style="margin-top:22px"><summary>Visit log · Orion staff</summary>
+  <div class="f"><input id="lp" type="password" inputmode="numeric" placeholder="Staff PIN" autocomplete="off"><button id="lb" type="button">Show visit log</button><div class="msg" id="lm"></div></div>
+  <div id="lo" style="margin-top:12px"></div>
+</details>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, esc=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var LAB={login:'Logged in',view:'Opened page',open:'Opened document','ff-symptom':'Fault finder: symptom','ff-answer':'Fault finder: answered','ff-fix':'Fault finder: shown fix','ff-call':'Fault finder: told to call Orion'};
+  $('lb').onclick=async function(){
+    $('lm').textContent='Loading…';
+    try{ var r=await fetch('log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:$('lp').value})}); var d=await r.json(); if(!r.ok) throw new Error(d.error||'Failed');
+      $('lm').textContent=d.events.length+' events · '+d.pinFails.length+' wrong page PINs logged';
+      var rows=d.events.map(function(e){ var t=new Date(e.at); return '<tr><td style="white-space:nowrap;font-family:IBM Plex Mono,monospace;font-size:12px">'+t.toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})+'</td><td class="a" style="font-size:12px">'+esc(e.visitor)+'</td><td>'+esc(LAB[e.ev]||e.ev)+(e.target?'<br><span style="color:var(--soft);font-size:13px">'+esc(e.target)+'</span>':'')+'</td><td style="font-size:13px;color:var(--soft)">'+esc(e.device)+'</td></tr>'; }).join('');
+      $('lo').innerHTML=d.events.length?'<table><thead><tr><th>When</th><th>Visitor</th><th>What</th><th>Device</th></tr></thead><tbody>'+rows+'</tbody></table><p class="msg" style="font-size:13px;color:var(--soft)">Visitor = a tag per person per day, no names or addresses kept.</p>':'<p class="msg">Nothing logged yet.</p>';
+    }catch(e){ $('lm').textContent=e.message; }
+  };
+})();
+</script>
+
 <div class="label">Keeping it compliant</div><h2>What happens <span>next.</span></h2>
 <div class="grid">
   <div class="card w"><div class="cl">Man-rider units · WLB-TC-04, 05</div><p>Thorough examination by a competent person at least every 6 months, using the LOLER form above. Keep each signed report with the equipment records. A defect that is a danger to persons is reported to the HSE within 28 days.</p></div>

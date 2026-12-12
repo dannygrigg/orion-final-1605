@@ -254,6 +254,7 @@ export const DOCS = {
     title: 'Boom conveyor documents',
     ref: 'Wellingborough · 5 × SQ-A-4-5/10 · WLB-TC-01 to 05',
     customer: 'Whistl Fulfilment Central Limited',
+    log: true,   // visit log: logins, documents opened, fault-finder steps
     records: { pinHash: '1aa38b65ffd101539f42420ccfe1e8c2c6df438cc55fe48cade3df4c24e4137d' },   // staff PIN for uploading photos of signed records
     pinHash: '1644e363e5a1fcd43f4bc683162405c9ab355b5ac258e65c598a82845af96de1',
     expires: null,

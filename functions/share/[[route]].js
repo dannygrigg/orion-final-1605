@@ -149,6 +149,7 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   const method = request.method.toUpperCase();
   const db = env.SNAG_DB;
+  const later = pr => (context.waitUntil ? context.waitUntil(pr.catch(() => {})) : pr.catch(() => {}));
 
   // /share/<slug>[/<rest>]
   const m = url.pathname.match(/^\/share\/([a-z0-9-]+)(?:\/(.*))?$/i);
@@ -168,6 +169,24 @@ export async function onRequest(context) {
   const token = await sha256hex(doc.pinHash + TOKEN_SALT);
   const scope = `share:${slug}`;
 
+  // ── visit log: only packs with `log: true`. No names, no IPs: a day-scoped visitor tag
+  //    (hash of IP + browser + date) tells visits apart without identifying anyone.
+  const logEv = (ev, target = '') => {
+    if (!doc.log || !db) return;
+    later((async () => {
+      if (!globalThis.__shareEventsReady) {
+        await db.prepare('CREATE TABLE IF NOT EXISTS share_events (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL, at TEXT NOT NULL, ev TEXT NOT NULL, target TEXT, device TEXT, visitor TEXT, country TEXT)').run();
+        globalThis.__shareEventsReady = true;
+      }
+      const ua = request.headers.get('User-Agent') || '';
+      const device = /iPad|Tablet/i.test(ua) ? 'tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'mobile' : 'desktop';
+      const at = new Date().toISOString();
+      const visitor = (await sha256hex(ipOf(request) + '|' + ua + '|' + at.slice(0, 10) + '|' + slug)).slice(0, 6);
+      await db.prepare('INSERT INTO share_events (slug, at, ev, target, device, visitor, country) VALUES (?,?,?,?,?,?,?)')
+        .bind(slug, at, ev, String(target).slice(0, 160), device, visitor, request.cf?.country || '').run();
+    })());
+  };
+
   // ── login ──
   if (method === 'POST' && rest === 'login') {
     if (await lockedOut(db, request, scope)) return json({ error: LOCKED_MSG }, 429);
@@ -178,6 +197,7 @@ export async function onRequest(context) {
       await recordFail(db, request, scope);
       return json({ error: 'Wrong PIN' }, 401);
     }
+    logEv('login');
     return json({ ok: true }, 200, {
       'Set-Cookie': `${cookieName}=${token}; Path=/share/${slug}; HttpOnly; Secure; SameSite=Lax; Max-Age=${COOKIE_DAYS * 86400}`,
     });
@@ -289,8 +309,35 @@ export async function onRequest(context) {
     return json({ error: 'Method not allowed' }, 405);
   }
 
+  // ── visit log endpoints (packs with `log: true`) ──
+  //   POST /share/<slug>/events {e, t}  → page events from the pack's own pages (e.g. fault-finder steps)
+  //   POST /share/<slug>/log    {pin}   → last 500 events; needs the staff PIN in records.pinHash
+  if (doc.log && (rest === 'events' || rest === 'log')) {
+    if (method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+    if (!(request.headers.get('Content-Type') || '').includes('application/json')) return json({ error: 'JSON only' }, 415);
+    let body = {}; try { body = await request.json(); } catch {}
+    if (rest === 'events') {
+      const e = String(body.e || '');
+      if (!/^[a-z][a-z0-9-]{1,23}$/.test(e)) return json({ error: 'Bad event' }, 400);
+      logEv(e, String(body.t || '').replace(/[\u0000-\u001f<>]/g, ' '));
+      return json({ ok: true });
+    }
+    if (!db || !doc.records?.pinHash) return json({ error: 'Log unavailable' }, 503);
+    const logScope = scope + ':records';
+    if (await lockedOut(db, request, logScope)) return json({ error: LOCKED_MSG }, 429);
+    if (!(await safeEqual(await sha256hex(String(body.pin || '') + PIN_SALT), doc.records.pinHash))) {
+      await recordFail(db, request, logScope);
+      return json({ error: 'Wrong staff PIN' }, 403);
+    }
+    await db.prepare('CREATE TABLE IF NOT EXISTS share_events (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL, at TEXT NOT NULL, ev TEXT NOT NULL, target TEXT, device TEXT, visitor TEXT, country TEXT)').run();
+    const { results } = await db.prepare('SELECT at, ev, target, device, visitor, country FROM share_events WHERE slug = ? ORDER BY id DESC LIMIT 500').bind(slug).all();
+    const fails = await db.prepare("SELECT at FROM pin_fails WHERE scope = ? ORDER BY at DESC LIMIT 50").bind(scope).all().catch(() => ({ results: [] }));
+    return json({ events: results || [], pinFails: (fails.results || []).map(r => r.at) });
+  }
+
   // ── authed: serve from the asset store ──
   if (rest === '' || rest === 'index.html') {
+    logEv('view');
     const res = await env.ASSETS.fetch(new URL(`/share/${slug}/index.html`, url.origin));
     if (res.status === 404) return html(NOT_FOUND, 404);
     const h = new Headers(res.headers);
@@ -300,6 +347,7 @@ export async function onRequest(context) {
   }
   const file = doc.files[rest];
   if (!file) return html(NOT_FOUND, 404);
+  logEv('open', file.name.replace(/^Orion MIS - Whistl Wellingborough - /, '').replace(/^Orion MIS - [^-]+ - /, ''));
   const res = await env.ASSETS.fetch(new URL(`/share/${slug}/${rest}`, url.origin));
   if (res.status === 404) return html(NOT_FOUND, 404);
   const h = new Headers();
