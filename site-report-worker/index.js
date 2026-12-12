@@ -12,9 +12,11 @@
 // ─────────────────────────────────────────────────────────────────────────
 
 const REPORT_URL = 'https://orionmis.co.uk/api/site-report';
+const ALERT_URL = 'https://orionmis.co.uk/api/share-alert';   // share-portal visit emails, every 10 min
+const DAILY_CRON = '30 6 * * *';
 
-async function trigger(env) {
-  const res = await fetch(REPORT_URL + '?k=' + encodeURIComponent((env.REPORT_KEY || '').trim()), {
+async function trigger(env, url = REPORT_URL) {
+  const res = await fetch(url + '?k=' + encodeURIComponent((env.REPORT_KEY || '').trim()), {
     headers: { 'User-Agent': 'orion-site-daily-report/1.0' },
   });
   const text = await res.text();
@@ -24,7 +26,7 @@ async function trigger(env) {
 
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(trigger(env));
+    ctx.waitUntil(trigger(env, event.cron === DAILY_CRON ? REPORT_URL : ALERT_URL));
   },
 
   async fetch(request, env) {

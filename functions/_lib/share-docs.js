@@ -255,6 +255,8 @@ export const DOCS = {
     ref: 'Wellingborough · 5 × SQ-A-4-5/10 · WLB-TC-01 to 05',
     customer: 'Whistl Fulfilment Central Limited',
     log: true,   // visit log: logins, documents opened, fault-finder steps
+    alertName: 'Whistl boom portal',
+    alert: true, // email Danny each visit (functions/api/share-alert.js, 10-min cron)
     records: { pinHash: '1aa38b65ffd101539f42420ccfe1e8c2c6df438cc55fe48cade3df4c24e4137d' },   // staff PIN for uploading photos of signed records
     pinHash: '1644e363e5a1fcd43f4bc683162405c9ab355b5ac258e65c598a82845af96de1',
     expires: null,
@@ -270,6 +272,7 @@ export const DOCS = {
       'f/ga-standard.pdf': { name: 'Orion MIS - Whistl Wellingborough - GA drawing, standard boom - ORI_02_07_26.pdf', type: 'application/pdf' },
       'f/ga-man-rider.pdf': { name: 'Orion MIS - Whistl Wellingborough - GA drawing, man-rider boom - ORI_02_07_26.pdf', type: 'application/pdf' },
       'f/loler-wlb-tc-04-2026-12-11.pdf': { name: 'Orion MIS - Whistl Wellingborough - LOLER report - WLB-TC-04 - 2026-12-11.pdf', type: 'application/pdf' },
+      'f/loler-wlb-tc-05-2026-12-11.pdf': { name: 'Orion MIS - Whistl Wellingborough - LOLER report - WLB-TC-05 - 2026-12-11.pdf', type: 'application/pdf' },
       'f/fault-report-wlb-tc-01-2026-12-12.pdf': { name: 'Orion MIS - Whistl Wellingborough - Fault report WLB-TC-01 - ORI-WLB-FLT-001.pdf', type: 'application/pdf', inline: true },
       'f/schematic-control-cabinet.pdf': { name: 'Orion MIS - Whistl Wellingborough - Electrical schematic, control cabinet.pdf', type: 'application/pdf', inline: true },
       'f/schematic-chassis.pdf': { name: 'Orion MIS - Whistl Wellingborough - Electrical schematic, chassis cabinet.pdf', type: 'application/pdf' },

@@ -6,6 +6,6 @@
   "observability": { "enabled": true },
   "triggers": {
     // 06:30 UTC = 07:30 UK in summer (BST), 06:30 UK in winter.
-    "crons": ["30 6 * * *"]
+    "crons": ["30 6 * * *", "*/10 * * * *"]   // second = share-portal visit alerts
   }
 }
