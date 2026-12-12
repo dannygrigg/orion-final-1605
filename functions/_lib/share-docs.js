@@ -267,6 +267,7 @@ export const DOCS = {
     customer: 'Whistl Fulfilment Central Limited',
     log: true,   // visit log: logins, documents opened, fault-finder steps
     alertName: 'Whistl boom portal',
+    enquiry: { to: ['danny.grigg@orionmis.co.uk', 'chris.smith@orionmis.co.uk', 'liam.harper@orionmis.co.uk'], subject: 'Whistl Wellingborough: would like to discuss a support contract', lead: 'Whistl would like to discuss a support contract (sent from the boom conveyor portal).' },
     alert: true, // email Danny each visit (functions/api/share-alert.js, 10-min cron)
     records: { pinHash: '1aa38b65ffd101539f42420ccfe1e8c2c6df438cc55fe48cade3df4c24e4137d' },   // staff PIN for uploading photos of signed records
     pinHash: '1644e363e5a1fcd43f4bc683162405c9ab355b5ac258e65c598a82845af96de1',
@@ -288,6 +289,7 @@ export const DOCS = {
       'f/schematic-control-cabinet.pdf': { name: 'Orion MIS - Whistl Wellingborough - Electrical schematic, control cabinet.pdf', type: 'application/pdf', inline: true },
       'f/schematic-chassis.pdf': { name: 'Orion MIS - Whistl Wellingborough - Electrical schematic, chassis cabinet.pdf', type: 'application/pdf' },
       'f/fault-finder.html': { name: 'Boom conveyor fault finder.html', type: 'text/html; charset=utf-8', inline: true },
+      'f/callout-rates.html': { name: 'Call-out rates.html', type: 'text/html; charset=utf-8', inline: true },
     },
   },
   'orion-boom-faults': {

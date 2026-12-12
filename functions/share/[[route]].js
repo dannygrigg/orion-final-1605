@@ -335,6 +335,41 @@ export async function onRequest(context) {
     return json({ events: results || [], pinFails: (fails.results || []).map(r => r.at) });
   }
 
+  // ── enquiry: "discuss a support contract" form (packs with `enquiry: { to: [...], subject }`) ──
+  //   POST /share/<slug>/enquiry {name, phone, email, message} → emails doc.enquiry.to via Resend
+  //   Max 5 per pack per hour.
+  if (rest === 'enquiry' && doc.enquiry) {
+    if (method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+    if (!(request.headers.get('Content-Type') || '').includes('application/json')) return json({ error: 'JSON only' }, 415);
+    let b = {}; try { b = await request.json(); } catch {}
+    const clean = (v, n) => String(v || '').replace(/[\u0000-\u0008\u000b-\u001f<>]/g, ' ').trim().slice(0, n);
+    const f = { name: clean(b.name, 80), phone: clean(b.phone, 40), email: clean(b.email, 120), message: clean(b.message, 1500) };
+    if (!f.name || (!f.phone && !f.email)) return json({ error: 'Please give your name and a phone number or email.' }, 400);
+    if (!db || !env.RESEND_API_KEY) return json({ error: 'Enquiries unavailable, please call 0333 335 5269.' }, 503);
+    await db.prepare('CREATE TABLE IF NOT EXISTS share_enquiries (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL, at TEXT NOT NULL, name TEXT, phone TEXT, email TEXT, message TEXT, sent INTEGER)').run();
+    const hourAgo = new Date(Date.now() - 3600e3).toISOString();
+    const recent = await db.prepare('SELECT COUNT(*) n FROM share_enquiries WHERE slug = ? AND at > ?').bind(slug, hourAgo).first();
+    if ((recent?.n || 0) >= 5) return json({ error: 'Too many enquiries, please call 0333 335 5269.' }, 429);
+    const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const rows = [['Name', f.name], ['Phone', f.phone], ['Email', f.email], ['Message', f.message]].filter(r => r[1]);
+    const htmlBody = `<p style="font:15px Arial,sans-serif">${e(doc.enquiry.lead || 'Support contract enquiry from the customer portal.')}</p>` +
+      `<table style="font:14px Arial,sans-serif;border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="padding:4px 14px 4px 0;color:#3A6FB0;vertical-align:top">${k}</td><td style="padding:4px 0;white-space:pre-wrap">${e(v)}</td></tr>`).join('')}</table>` +
+      `<p style="font:12px Arial,sans-serif;color:#8A97AD">Sent from ${e(url.origin)}/share/${e(slug)}/ · ${e(doc.customer || '')}</p>`;
+    const textBody = (doc.enquiry.lead || 'Support contract enquiry.') + '\n\n' + rows.map(([k, v]) => `${k}: ${v}`).join('\n');
+    const post = from => fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from, to: doc.enquiry.to, subject: doc.enquiry.subject, html: htmlBody, text: textBody, ...(f.email ? { reply_to: f.email } : {}) }),
+    });
+    let res = await post('Orion Portal <forms@orionmis.co.uk>');
+    if (!res.ok) res = await post('Orion Portal <onboarding@resend.dev>');
+    await db.prepare('INSERT INTO share_enquiries (slug, at, name, phone, email, message, sent) VALUES (?,?,?,?,?,?,?)')
+      .bind(slug, new Date().toISOString(), f.name, f.phone, f.email, f.message, res.ok ? 1 : 0).run();
+    if (!res.ok) return json({ error: 'Could not send just now, please call 0333 335 5269.' }, 502);
+    logEv('enquiry', f.name);
+    return json({ ok: true });
+  }
+
   // ── authed: serve from the asset store ──
   if (rest === '' || rest === 'index.html') {
     logEv('view');
